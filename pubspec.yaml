@@ -1,0 +1,14 @@
+name: haveno_dart
+description: Dart client library for Haveno, the decentralized Monero exchange.
+version: 0.1.0
+repository: https://github.com/mycomputercrashsalot/haveno-dart
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  grpc: ^5.0.0
+  protobuf: ^6.0.0
+
+dev_dependencies:
+  test: ^1.25.0
+  lints: ^5.0.0
