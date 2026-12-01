@@ -1,4 +1,4 @@
-import 'package:haveno_dart/haveno_dart.dart';
+import 'package:haveno_dart_rpc/haveno_dart.dart';
 
 Future<void> main() async {
   final client = HavenoClient('http://localhost:8080', 'api-password');

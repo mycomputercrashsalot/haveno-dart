@@ -1,5 +1,5 @@
 import 'package:grpc/grpc.dart';
-import 'package:haveno_dart/haveno_dart.dart';
+import 'package:haveno_dart_rpc/haveno_dart.dart';
 import 'package:test/test.dart';
 
 void main() {
