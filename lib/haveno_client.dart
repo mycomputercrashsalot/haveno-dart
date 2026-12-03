@@ -69,7 +69,7 @@ class HavenoClient {
   static Future<HavenoClient> startProcess(
       String havenoPath, List<String> cmd, String url,
       {bool enableLogging = false}) async {
-    HavenoUtils.log(2, 'Starting Haveno process: \$cmd on proxy url: \$url');
+    HavenoUtils.log(2, 'Starting Haveno process: $cmd on proxy url: $url');
     final passwordIdx = cmd.indexOf('--apiPassword');
     if (passwordIdx < 0) {
       throw HavenoError('Must provide API password to start Haveno daemon');
@@ -112,7 +112,7 @@ class HavenoClient {
     }, onDone: () {
       if (!isStarted && !completer.isCompleted) {
         completer.completeError(HavenoError(
-            'Haveno process terminated\n\n\$output'));
+            'Haveno process terminated\n\n$output'));
       }
     });
     process.stderr
@@ -124,7 +124,7 @@ class HavenoClient {
     final started = await completer.future.timeout(
         const Duration(minutes: 5),
         onTimeout: () => throw HavenoError(
-            'Haveno process did not initialize\n\n\$output'));
+            'Haveno process did not initialize\n\n$output'));
     return started;
   }
 
@@ -859,8 +859,8 @@ class HavenoClient {
       await _ensureChannel();
       return (await _paymentAccountsClient.getPaymentAccountForm(
               GetPaymentAccountFormRequest()
-                ..paymentMethodId = 'PAYMENT_METHOD_ID'
-                ..paymentAccountPayload = PaymentAccountPayload.create(),
+                ..paymentMethodId = account.paymentMethod.id
+                ..paymentAccountPayload = account.paymentAccountPayload,
               options: _opts))
           .paymentAccountForm
           .fields;

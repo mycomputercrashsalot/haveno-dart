@@ -5,7 +5,7 @@ A Dart client for [Haveno](https://haveno.exchange), ported from
 full gRPC API, generated from its own protobuf definitions.
 
 ```dart
-import 'package:haveno_dart_rpc/haveno_dart_rpc.dart';
+import 'package:haveno_dart_rpc/haveno_dart.dart';
 
 Future<void> main() async {
   final client = HavenoClient('http://localhost:8080', 'api-password');
