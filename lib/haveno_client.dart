@@ -176,6 +176,13 @@ class HavenoClient {
   /// Disconnect from the daemon and kill the process if this client owns it.
   Future<void> disconnect() async {
     _connectedToDaemon = false;
+    // The notification stream has to close before the channel, because a
+    // channel shutdown waits for its open streams and the listener's stream
+    // never ends on its own.
+    if (_notificationSubscription != null) {
+      await _notificationSubscription!.cancel();
+      _notificationSubscription = null;
+    }
     if (_channel != null) {
       await _channel!.shutdown();
       _channel = null;
