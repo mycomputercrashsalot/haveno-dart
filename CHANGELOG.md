@@ -1,3 +1,8 @@
+## 0.1.1
+
+- The quickstart example: a brand new dart project talks to a haveno daemon in five
+  minutes (example/quickstart.dart)
+
 ## 0.1.0
 
 - Initial release.
