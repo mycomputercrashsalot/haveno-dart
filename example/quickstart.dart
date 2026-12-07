@@ -15,8 +15,8 @@ Future<void> main() async {
 
   // Every call answers what the haveno api answers: the balances of the wallet
   final balances = await client.getBalances();
-  print('xmr available: ${balances.xmr?.available}');
-  print('xmr locked:    ${balances.xmr?.locked}');
+  print('xmr available: ${balances.xmr.availableBalance}');
+  print('xmr pending:   ${balances.xmr.pendingBalance}');
 
   // The open offers on the market
   final offers = await client.getOffers('USD');

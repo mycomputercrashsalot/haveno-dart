@@ -39,7 +39,7 @@ Future<void> main() async {
     final notifications = <String>[];
     await client
         .addNotificationListener((n) {
-          if (notifications.length < 3) notifications.add('${n.title}');
+          if (notifications.length < 3) notifications.add(n.title);
         })
         .timeout(const Duration(seconds: 8));
     await Future<void>.delayed(const Duration(seconds: 2));

@@ -52,7 +52,7 @@ class HavenoClient {
 
   /// Create a client for the daemon at [url] authenticated with [password].
   HavenoClient(this._url, this._password)
-      : _opts = CallOptions(metadata: {'password': _password}) {
+    : _opts = CallOptions(metadata: {'password': _password}) {
     if (_url.isEmpty) throw HavenoError('Must provide URL of Haveno daemon');
     if (_password.isEmpty) {
       throw HavenoError('Must provide password of Haveno daemon');
@@ -67,8 +67,11 @@ class HavenoClient {
   ///
   /// The client owns the process: [disconnect] kills it.
   static Future<HavenoClient> startProcess(
-      String havenoPath, List<String> cmd, String url,
-      {bool enableLogging = false}) async {
+    String havenoPath,
+    List<String> cmd,
+    String url, {
+    bool enableLogging = false,
+  }) async {
     HavenoUtils.log(2, 'Starting Haveno process: $cmd on proxy url: $url');
     final passwordIdx = cmd.indexOf('--apiPassword');
     if (passwordIdx < 0) {
@@ -77,8 +80,11 @@ class HavenoClient {
     final password = cmd[passwordIdx + 1];
 
     final completer = Completer<HavenoClient>();
-    final process = await Process.start(cmd[0], cmd.skip(1).toList(),
-        workingDirectory: havenoPath);
+    final process = await Process.start(
+      cmd[0],
+      cmd.skip(1).toList(),
+      workingDirectory: havenoPath,
+    );
     final client = HavenoClient(url, password)
       .._process = process
       .._processLogging = enableLogging;
@@ -94,37 +100,40 @@ class HavenoClient {
     process.stdout
         .transform(const SystemEncoding().decoder)
         .transform(const LineSplitter())
-        .listen((line) {
-      if (client._processLogging) print(line);
-      output.writeln(line);
-      if (!isStarted &&
-          (line.contains(_fullyInitializedMessage) ||
-              line.contains(_loginRequiredMessage))) {
-        isStarted = true;
-        if (!completer.isCompleted) completer.complete(client);
-      }
-      if (line.contains('[HavenoDaemonMain] ERROR') && !isStarted) {
-        process.kill();
-        if (!completer.isCompleted) {
-          completer.completeError(HavenoError(line));
-        }
-      }
-    }, onDone: () {
-      if (!isStarted && !completer.isCompleted) {
-        completer.completeError(HavenoError(
-            'Haveno process terminated\n\n$output'));
-      }
-    });
-    process.stderr
-        .transform(const SystemEncoding().decoder)
-        .listen((data) {
+        .listen(
+          (line) {
+            if (client._processLogging) print(line);
+            output.writeln(line);
+            if (!isStarted &&
+                (line.contains(_fullyInitializedMessage) ||
+                    line.contains(_loginRequiredMessage))) {
+              isStarted = true;
+              if (!completer.isCompleted) completer.complete(client);
+            }
+            if (line.contains('[HavenoDaemonMain] ERROR') && !isStarted) {
+              process.kill();
+              if (!completer.isCompleted) {
+                completer.completeError(HavenoError(line));
+              }
+            }
+          },
+          onDone: () {
+            if (!isStarted && !completer.isCompleted) {
+              completer.completeError(
+                HavenoError('Haveno process terminated\n\n$output'),
+              );
+            }
+          },
+        );
+    process.stderr.transform(const SystemEncoding().decoder).listen((data) {
       if (enableLogging) stderr.write(data);
     });
 
     final started = await completer.future.timeout(
-        const Duration(minutes: 5),
-        onTimeout: () => throw HavenoError(
-            'Haveno process did not initialize\n\n$output'));
+      const Duration(minutes: 5),
+      onTimeout: () =>
+          throw HavenoError('Haveno process did not initialize\n\n$output'),
+    );
     return started;
   }
 
@@ -197,7 +206,7 @@ class HavenoClient {
   bool get isConnected => _connectedToDaemon;
 
   /// Whether the daemon is reachable.
-  Future<bool> isConnectedToDaemon() async {
+  Future<bool> isConnectedToMonero() async {
     try {
       await getVersion();
       _connectedToDaemon = true;
@@ -207,9 +216,14 @@ class HavenoClient {
     }
   }
 
+  /// Deprecated alias of [isConnectedToMonero].
+  @Deprecated('Use isConnectedToMonero instead')
+  Future<bool> isConnectedToDaemon() async => isConnectedToMonero();
+
   /// Wait until the daemon app is initialized, polling on an interval.
-  Future<void> awaitAppInitialized(
-      [Duration interval = const Duration(seconds: 5)]) async {
+  Future<void> awaitAppInitialized([
+    Duration interval = const Duration(seconds: 5),
+  ]) async {
     await _ensureChannel();
     while (!await isAppInitialized()) {
       await Future<void>.delayed(interval);
@@ -225,8 +239,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _getVersionClient.getVersion(
-              GetVersionRequest(), options: _opts))
-          .version;
+        GetVersionRequest(),
+        options: _opts,
+      )).version;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -242,8 +257,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _accountClient.isAppInitialized(
-              IsAppInitializedRequest(), options: _opts))
-          .isAppInitialized;
+        IsAppInitializedRequest(),
+        options: _opts,
+      )).isAppInitialized;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -251,16 +267,19 @@ class HavenoClient {
 
   /// Create an account, optionally restoring a wallet from [seed] from
   /// [restoreHeight] or [restoreDate] (YYYY-MM-DD).
-  Future<void> createAccount(String password,
-      {String? seed, int? restoreHeight, String? restoreDate}) async {
+  Future<void> createAccount(
+    String password, {
+    String? seed,
+    int? restoreHeight,
+    String? restoreDate,
+  }) async {
     try {
       await _ensureChannel();
       if (seed != null || restoreHeight != null || restoreDate != null) {
         if (seed == null || seed.trim().isEmpty) {
           throw HavenoError('Wallet seed is required');
         }
-        final validated =
-            _validateRestorePoint(restoreHeight, restoreDate);
+        final validated = _validateRestorePoint(restoreHeight, restoreDate);
         final request = CreateAccountFromSeedRequest()
           ..password = password
           ..seed = seed;
@@ -269,8 +288,9 @@ class HavenoClient {
         await _accountClient.createAccountFromSeed(request, options: _opts);
       } else {
         await _accountClient.createAccount(
-            CreateAccountRequest()..password = password,
-            options: _opts);
+          CreateAccountRequest()..password = password,
+          options: _opts,
+        );
       }
       await awaitAppInitialized();
     } on GrpcError catch (e) {
@@ -283,8 +303,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       await _accountClient.openAccount(
-          OpenAccountRequest()..password = password,
-          options: _opts);
+        OpenAccountRequest()..password = password,
+        options: _opts,
+      );
       await awaitAppInitialized();
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
@@ -292,13 +313,15 @@ class HavenoClient {
   }
 
   /// Change the account password.
-  Future<void> changePassword(
-      String oldPassword, String newPassword) async {
+  Future<void> changePassword(String oldPassword, String newPassword) async {
     try {
       await _ensureChannel();
-      await _accountClient.changePassword(ChangePasswordRequest()
-        ..oldPassword = oldPassword
-        ..newPassword = newPassword, options: _opts);
+      await _accountClient.changePassword(
+        ChangePasswordRequest()
+          ..oldPassword = oldPassword
+          ..newPassword = newPassword,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -308,8 +331,7 @@ class HavenoClient {
   Future<void> closeAccount() async {
     try {
       await _ensureChannel();
-      await _accountClient.closeAccount(
-          CloseAccountRequest(), options: _opts);
+      await _accountClient.closeAccount(CloseAccountRequest(), options: _opts);
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -320,7 +342,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       await _accountClient.deleteAccount(
-          DeleteAccountRequest(), options: _opts);
+        DeleteAccountRequest(),
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -331,8 +355,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _accountClient.accountExists(
-              AccountExistsRequest(), options: _opts))
-          .accountExists;
+        AccountExistsRequest(),
+        options: _opts,
+      )).accountExists;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -343,22 +368,24 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _accountClient.isAccountOpen(
-              IsAccountOpenRequest(), options: _opts))
-          .isAccountOpen;
+        IsAccountOpenRequest(),
+        options: _opts,
+      )).isAccountOpen;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
   }
 
   /// Restore the account from a backup in [zipBytes], in chunks.
-  Future<void> restoreAccount(List<int> zipBytes,
-      {int chunkSize = 262144}) async {
+  Future<void> restoreAccount(
+    List<int> zipBytes, {
+    int chunkSize = 262144,
+  }) async {
     try {
       await _ensureChannel();
       final totalLength = zipBytes.length;
       for (var offset = 0; offset < totalLength; offset += chunkSize) {
-        final end =
-            (offset + chunkSize).clamp(0, totalLength);
+        final end = (offset + chunkSize).clamp(0, totalLength);
         final hasMore = end < totalLength;
         final request = RestoreAccountRequest()
           ..zipBytes = zipBytes.sublist(offset, end)
@@ -379,13 +406,15 @@ class HavenoClient {
   /// to assemble the full backup.
   ResponseStream<BackupAccountReply> backupAccount() {
     _ensureChannel();
-    return _accountClient.backupAccount(
-        BackupAccountRequest(), options: _opts);
+    return _accountClient.backupAccount(BackupAccountRequest(), options: _opts);
   }
 
   /// Restore the Monero wallet from a seed phrase.
-  Future<void> restoreXmrWalletFromSeed(
-      {String? seed, int? restoreHeight, String? restoreDate}) async {
+  Future<void> restoreXmrWalletFromSeed({
+    String? seed,
+    int? restoreHeight,
+    String? restoreDate,
+  }) async {
     try {
       await _ensureChannel();
       if (seed == null || seed.trim().isEmpty) {
@@ -413,7 +442,7 @@ class HavenoClient {
   // ---------------------------------------------------------------------
 
   /// Add a Monero connection, from a URL string or a [UrlConnection].
-  Future<void> addConnection(Object connection) async {
+  Future<void> addMoneroConnection(Object connection) async {
     try {
       await _ensureChannel();
       final request = AddConnectionRequest()
@@ -426,44 +455,65 @@ class HavenoClient {
     }
   }
 
+  /// Deprecated alias of [addMoneroConnection].
+  @Deprecated('Use addMoneroConnection instead')
+  Future<void> addConnection(Object connection) async =>
+      addMoneroConnection(Object);
+
   /// Remove a Monero connection by URL.
-  Future<void> removeConnection(String url) async {
+  Future<void> removeMoneroConnection(String url) async {
     try {
       await _ensureChannel();
       await _xmrConnectionsClient.removeConnection(
-          RemoveConnectionRequest()..url = url,
-          options: _opts);
+        RemoveConnectionRequest()..url = url,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
   }
 
+  /// Deprecated alias of [removeMoneroConnection].
+  @Deprecated('Use removeMoneroConnection instead')
+  Future<void> removeConnection(String url) async =>
+      removeMoneroConnection(url);
+
   /// Get the current Monero connection.
-  Future<UrlConnection> getConnection() async {
+  Future<UrlConnection> getMoneroConnection() async {
     try {
       await _ensureChannel();
       return (await _xmrConnectionsClient.getConnection(
-              GetConnectionRequest(), options: _opts))
-          .connection;
+        GetConnectionRequest(),
+        options: _opts,
+      )).connection;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
   }
 
+  /// Deprecated alias of [getMoneroConnection].
+  @Deprecated('Use getMoneroConnection instead')
+  Future<UrlConnection> getConnection() async => getMoneroConnection();
+
   /// Get all configured Monero connections.
-  Future<List<UrlConnection>> getConnections() async {
+  Future<List<UrlConnection>> getMoneroConnections() async {
     try {
       await _ensureChannel();
       return (await _xmrConnectionsClient.getConnections(
-              GetConnectionsRequest(), options: _opts))
-          .connections;
+        GetConnectionsRequest(),
+        options: _opts,
+      )).connections;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
   }
 
+  /// Deprecated alias of [getMoneroConnections].
+  @Deprecated('Use getMoneroConnections instead')
+  Future<List<UrlConnection>> getConnections() async => getMoneroConnections();
+
   /// Set the current Monero connection, by URL or [UrlConnection].
-  Future<void> setConnection(Object? connection) async {
+  Future<void> setMoneroConnection(Object? connection) async {
     try {
       await _ensureChannel();
       final request = SetConnectionRequest();
@@ -478,25 +528,36 @@ class HavenoClient {
     }
   }
 
+  /// Deprecated alias of [setMoneroConnection].
+  @Deprecated('Use setMoneroConnection instead')
+  Future<void> setConnection(Object? connection) async =>
+      setMoneroConnection(connection);
+
   /// Check the current Monero connection.
-  Future<UrlConnection> checkConnection() async {
+  Future<UrlConnection> checkMoneroConnection() async {
     try {
       await _ensureChannel();
       return (await _xmrConnectionsClient.checkConnection(
-              CheckConnectionRequest(), options: _opts))
-          .connection;
+        CheckConnectionRequest(),
+        options: _opts,
+      )).connection;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
   }
+
+  /// Deprecated alias of [checkMoneroConnection].
+  @Deprecated('Use checkMoneroConnection instead')
+  Future<UrlConnection> checkConnection() async => checkMoneroConnection();
 
   /// Get the best available Monero connection.
   Future<UrlConnection> getBestConnection() async {
     try {
       await _ensureChannel();
       return (await _xmrConnectionsClient.getBestConnection(
-              GetBestConnectionRequest(), options: _opts))
-          .connection;
+        GetBestConnectionRequest(),
+        options: _opts,
+      )).connection;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -507,8 +568,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       await _xmrConnectionsClient.setAutoSwitch(
-          SetAutoSwitchRequest()..autoSwitch = autoSwitch,
-          options: _opts);
+        SetAutoSwitchRequest()..autoSwitch = autoSwitch,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -519,8 +581,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _xmrConnectionsClient.getAutoSwitch(
-              GetAutoSwitchRequest(), options: _opts))
-          .autoSwitch;
+        GetAutoSwitchRequest(),
+        options: _opts,
+      )).autoSwitch;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -531,36 +594,47 @@ class HavenoClient {
   // ---------------------------------------------------------------------
 
   /// Check whether the built-in Monero node is online.
-  Future<bool> isXmrNodeOnline() async {
+  Future<bool> isMoneroNodeOnline() async {
     try {
       await _ensureChannel();
       return (await _xmrNodeClient.isXmrNodeOnline(
-              IsXmrNodeOnlineRequest(), options: _opts))
-          .isRunning;
+        IsXmrNodeOnlineRequest(),
+        options: _opts,
+      )).isRunning;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
   }
 
+  /// Deprecated alias of [isMoneroNodeOnline].
+  @Deprecated('Use isMoneroNodeOnline instead')
+  Future<bool> isXmrNodeOnline() async => isMoneroNodeOnline();
+
   /// Get the settings of the built-in Monero node.
-  Future<XmrNodeSettings> getXmrNodeSettings() async {
+  Future<XmrNodeSettings> getMoneroNodeSettings() async {
     try {
       await _ensureChannel();
       return (await _xmrNodeClient.getXmrNodeSettings(
-              GetXmrNodeSettingsRequest(), options: _opts))
-          .settings;
+        GetXmrNodeSettingsRequest(),
+        options: _opts,
+      )).settings;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
   }
+
+  /// Deprecated alias of [getMoneroNodeSettings].
+  @Deprecated('Use getMoneroNodeSettings instead')
+  Future<XmrNodeSettings> getXmrNodeSettings() async => getMoneroNodeSettings();
 
   /// Start the built-in Monero node with the given settings.
   Future<void> startXmrNode(XmrNodeSettings settings) async {
     try {
       await _ensureChannel();
       await _xmrNodeClient.startXmrNode(
-          StartXmrNodeRequest()..settings = settings,
-          options: _opts);
+        StartXmrNodeRequest()..settings = settings,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -570,8 +644,7 @@ class HavenoClient {
   Future<void> stopXmrNode() async {
     try {
       await _ensureChannel();
-      await _xmrNodeClient.stopXmrNode(
-          StopXmrNodeRequest(), options: _opts);
+      await _xmrNodeClient.stopXmrNode(StopXmrNodeRequest(), options: _opts);
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -583,14 +656,17 @@ class HavenoClient {
 
   /// Register a dispute agent of the given type.
   Future<void> registerDisputeAgent(
-      String disputeAgentType, String registrationKey) async {
+    String disputeAgentType,
+    String registrationKey,
+  ) async {
     try {
       await _ensureChannel();
       await _disputeAgentsClient.registerDisputeAgent(
-          RegisterDisputeAgentRequest()
-            ..disputeAgentType = disputeAgentType
-            ..registrationKey = registrationKey,
-          options: _opts);
+        RegisterDisputeAgentRequest()
+          ..disputeAgentType = disputeAgentType
+          ..registrationKey = registrationKey,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -601,9 +677,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       await _disputeAgentsClient.unregisterDisputeAgent(
-          UnregisterDisputeAgentRequest()
-            ..disputeAgentType = disputeAgentType,
-          options: _opts);
+        UnregisterDisputeAgentRequest()..disputeAgentType = disputeAgentType,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -618,8 +694,23 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _walletsClient.getHeight(
-              GetWalletHeightRequest(), options: _opts))
-          .height;
+        GetWalletHeightRequest(),
+        options: _opts,
+      )).height;
+    } on GrpcError catch (e) {
+      throw HavenoError(e.message ?? e.toString(), e.code);
+    }
+  }
+
+  /// Get the wallet heights: the height of the Monero wallet and the height
+  /// of the chain, in one reply.
+  Future<GetWalletHeightReply> getWalletHeights() async {
+    try {
+      await _ensureChannel();
+      return await _walletsClient.getHeight(
+        GetWalletHeightRequest(),
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -630,8 +721,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _walletsClient.getBalances(
-              GetBalancesRequest(), options: _opts))
-          .balances;
+        GetBalancesRequest(),
+        options: _opts,
+      )).balances;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -642,8 +734,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _walletsClient.getXmrNewSubaddress(
-              GetXmrNewSubaddressRequest(), options: _opts))
-          .subaddress;
+        GetXmrNewSubaddressRequest(),
+        options: _opts,
+      )).subaddress;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -654,8 +747,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _walletsClient.getXmrSeed(
-              GetXmrSeedRequest(), options: _opts))
-          .seed;
+        GetXmrSeedRequest(),
+        options: _opts,
+      )).seed;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -666,8 +760,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _walletsClient.getXmrPrimaryAddress(
-              GetXmrPrimaryAddressRequest(), options: _opts))
-          .primaryAddress;
+        GetXmrPrimaryAddressRequest(),
+        options: _opts,
+      )).primaryAddress;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -678,11 +773,22 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _walletsClient.getXmrTxs(
-              GetXmrTxsRequest(), options: _opts))
-          .txs;
+        GetXmrTxsRequest(),
+        options: _opts,
+      )).txs;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
+  }
+
+  /// Get the Monero transaction with the given hash, or null if the wallet
+  /// does not hold it.
+  Future<XmrTx?> getXmrTx(String txHash) async {
+    final txs = await getXmrTxs();
+    for (final tx in txs) {
+      if (tx.hash == txHash) return tx;
+    }
+    return null;
   }
 
   /// Create a transaction sending funds from the Monero wallet.
@@ -690,9 +796,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _walletsClient.createXmrTx(
-              CreateXmrTxRequest()..destinations.addAll(destinations),
-              options: _opts))
-          .tx;
+        CreateXmrTxRequest()..destinations.addAll(destinations),
+        options: _opts,
+      )).tx;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -703,9 +809,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _walletsClient.createXmrSweepTxs(
-              CreateXmrSweepTxsRequest()..address = address,
-              options: _opts))
-          .txs;
+        CreateXmrSweepTxsRequest()..address = address,
+        options: _opts,
+      )).txs;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -716,9 +822,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _walletsClient.relayXmrTxs(
-              RelayXmrTxsRequest()..metadatas.addAll(metadatas),
-              options: _opts))
-          .hashes;
+        RelayXmrTxsRequest()..metadatas.addAll(metadatas),
+        options: _opts,
+      )).hashes;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -735,13 +841,12 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _priceClient.getMarketPrice(
-              MarketPriceRequest()..currencyCode = assetCode,
-              options: _opts))
-          .price;
+        MarketPriceRequest()..currencyCode = assetCode,
+        options: _opts,
+      )).price;
     } on GrpcError catch (e) {
       final message = e.message ?? e.toString();
-      if (message.contains('not found') ||
-          message.contains('not available')) {
+      if (message.contains('not found') || message.contains('not available')) {
         return null;
       }
       throw HavenoError(message, e.code);
@@ -753,8 +858,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _priceClient.getMarketPrices(
-              MarketPricesRequest(), options: _opts))
-          .marketPrice;
+        MarketPricesRequest(),
+        options: _opts,
+      )).marketPrice;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -765,9 +871,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _priceClient.getMarketDepth(
-              MarketDepthRequest()..currencyCode = assetCode,
-              options: _opts))
-          .marketDepth;
+        MarketDepthRequest()..currencyCode = assetCode,
+        options: _opts,
+      )).marketDepth;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -791,8 +897,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _paymentAccountsClient.getPaymentMethods(
-              GetPaymentMethodsRequest(), options: _opts))
-          .paymentMethods;
+        GetPaymentMethodsRequest(),
+        options: _opts,
+      )).paymentMethods;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -800,28 +907,27 @@ class HavenoClient {
 
   /// Get a payment account form for the given payment method id.
   Future<PaymentAccountForm> getPaymentAccountForm(
-      String paymentMethodId) async {
+    String paymentMethodId,
+  ) async {
     try {
       await _ensureChannel();
       return (await _paymentAccountsClient.getPaymentAccountForm(
-              GetPaymentAccountFormRequest()
-                ..paymentMethodId = paymentMethodId,
-              options: _opts))
-          .paymentAccountForm;
+        GetPaymentAccountFormRequest()..paymentMethodId = paymentMethodId,
+        options: _opts,
+      )).paymentAccountForm;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
   }
 
   /// Create a payment account from a completed form.
-  Future<PaymentAccount> createPaymentAccount(
-      PaymentAccountForm form) async {
+  Future<PaymentAccount> createPaymentAccount(PaymentAccountForm form) async {
     try {
       await _ensureChannel();
       return (await _paymentAccountsClient.createPaymentAccount(
-              CreatePaymentAccountRequest()..paymentAccountForm = form,
-              options: _opts))
-          .paymentAccount;
+        CreatePaymentAccountRequest()..paymentAccountForm = form,
+        options: _opts,
+      )).paymentAccount;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -832,45 +938,73 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _paymentAccountsClient.getPaymentAccounts(
-              GetPaymentAccountsRequest(), options: _opts))
-          .paymentAccounts;
+        GetPaymentAccountsRequest(),
+        options: _opts,
+      )).paymentAccounts;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
+  }
+
+  /// Get the payment account with the given id.
+  ///
+  /// Throws [HavenoError] if no payment account with the id exists.
+  Future<PaymentAccount> getPaymentAccount(String paymentAccountId) async {
+    final paymentAccounts = await getPaymentAccounts();
+    for (final paymentAccount in paymentAccounts) {
+      if (paymentAccount.id == paymentAccountId) return paymentAccount;
+    }
+    throw HavenoError('No payment account with id $paymentAccountId');
   }
 
   /// Create a crypto currency payment account.
-  Future<PaymentAccount> createCryptoCurrencyPaymentAccount(
-      String accountName, String assetCode, String address,
-      {bool tradeInstant = false}) async {
+  Future<PaymentAccount> createCryptoPaymentAccount(
+    String accountName,
+    String assetCode,
+    String address, {
+    bool tradeInstant = false,
+  }) async {
     try {
       await _ensureChannel();
-      return (await _paymentAccountsClient
-              .createCryptoCurrencyPaymentAccount(
-                  CreateCryptoCurrencyPaymentAccountRequest()
-                    ..accountName = accountName
-                    ..currencyCode = assetCode
-                    ..address = address
-                    ..tradeInstant = tradeInstant,
-                  options: _opts))
-          .paymentAccount;
+      return (await _paymentAccountsClient.createCryptoCurrencyPaymentAccount(
+        CreateCryptoCurrencyPaymentAccountRequest()
+          ..accountName = accountName
+          ..currencyCode = assetCode
+          ..address = address
+          ..tradeInstant = tradeInstant,
+        options: _opts,
+      )).paymentAccount;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
   }
 
+  /// Deprecated alias of [createCryptoPaymentAccount].
+  @Deprecated('Use createCryptoPaymentAccount instead')
+  Future<PaymentAccount> createCryptoCurrencyPaymentAccount(
+    String accountName,
+    String assetCode,
+    String address, {
+    bool tradeInstant = false,
+  }) async => createCryptoPaymentAccount(
+    accountName,
+    assetCode,
+    address,
+    tradeInstant: tradeInstant,
+  );
+
   /// Get the payment account payload fields of an account.
   Future<List<PaymentAccountFormField>> getPaymentAccountPayloadForm(
-      PaymentAccount account) async {
+    PaymentAccount account,
+  ) async {
     try {
       await _ensureChannel();
       return (await _paymentAccountsClient.getPaymentAccountForm(
-              GetPaymentAccountFormRequest()
-                ..paymentMethodId = account.paymentMethod.id
-                ..paymentAccountPayload = account.paymentAccountPayload,
-              options: _opts))
-          .paymentAccountForm
-          .fields;
+        GetPaymentAccountFormRequest()
+          ..paymentMethodId = account.paymentMethod.id
+          ..paymentAccountPayload = account.paymentAccountPayload,
+        options: _opts,
+      )).paymentAccountForm.fields;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -881,8 +1015,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       await _paymentAccountsClient.deletePaymentAccount(
-          DeletePaymentAccountRequest()..paymentAccountId = accountName,
-          options: _opts);
+        DeletePaymentAccountRequest()..paymentAccountId = accountName,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -898,8 +1033,9 @@ class HavenoClient {
       await _ensureChannel();
       final request = PostOfferRequest();
       if (config.direction != null) {
-        request.direction =
-            config.direction == OfferDirection.BUY ? 'buy' : 'sell';
+        request.direction = config.direction == OfferDirection.BUY
+            ? 'buy'
+            : 'sell';
       }
       if (config.amount != null) {
         request.amount = Int64.parseInt(config.amount.toString());
@@ -971,8 +1107,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       await _offersClient.deactivateOffer(
-          DeactivateOfferRequest()..offerId = offerId,
-          options: _opts);
+        DeactivateOfferRequest()..offerId = offerId,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -983,8 +1120,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       await _offersClient.activateOffer(
-          ActivateOfferRequest()..offerId = offerId,
-          options: _opts);
+        ActivateOfferRequest()..offerId = offerId,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -995,8 +1133,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       await _offersClient.cancelOffer(
-          CancelOfferRequest()..id = offerId,
-          options: _opts);
+        CancelOfferRequest()..id = offerId,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -1007,11 +1146,11 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _tradesClient.takeOffer(
-              TakeOfferRequest()
-                ..offerId = offerId
-                ..paymentAccountId = paymentAccountId,
-              options: _opts))
-          .trade;
+        TakeOfferRequest()
+          ..offerId = offerId
+          ..paymentAccountId = paymentAccountId,
+        options: _opts,
+      )).trade;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -1022,8 +1161,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       final reply = await _offersClient.getMyOffer(
-          GetMyOfferRequest()..id = offerId,
-          options: _opts);
+        GetMyOfferRequest()..id = offerId,
+        options: _opts,
+      );
       return reply.hasOffer() ? reply.offer : null;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
@@ -1031,38 +1171,55 @@ class HavenoClient {
   }
 
   /// Get the user's posted offers for the given asset code and direction.
-  Future<List<OfferInfo>> getMyOffers(String assetCode,
-      {String direction = 'buy'}) async {
+  Future<List<OfferInfo>> getMyOffers(
+    String assetCode, {
+    String direction = 'buy',
+  }) async {
     try {
       await _ensureChannel();
       return (await _offersClient.getMyOffers(
-              GetMyOffersRequest()
-                ..direction = direction
-                ..currencyCode = assetCode,
-              options: _opts))
-          .offers;
+        GetMyOffersRequest()
+          ..direction = direction
+          ..currencyCode = assetCode,
+        options: _opts,
+      )).offers;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
   }
 
   /// Get the available offers for the given asset code and direction.
-  Future<List<OfferInfo>> getOffers(String assetCode,
-      {String direction = 'buy'}) async {
+  Future<List<OfferInfo>> getOffers(
+    String assetCode, {
+    String direction = 'buy',
+  }) async {
     try {
       await _ensureChannel();
       return (await _offersClient.getOffers(
-              GetOffersRequest()
-                ..direction = direction
-                ..currencyCode = assetCode,
-              options: _opts))
-          .offers;
+        GetOffersRequest()
+          ..direction = direction
+          ..currencyCode = assetCode,
+        options: _opts,
+      )).offers;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
   }
 
   // ---------------------------------------------------------------------
+  /// Send a chat message to the peer of a trade.
+  Future<void> sendChatMessage(String tradeId, String message) async {
+    try {
+      await _ensureChannel();
+      final request = SendChatMessageRequest()
+        ..tradeId = tradeId
+        ..message = message;
+      await _tradesClient.sendChatMessage(request, options: _opts);
+    } on GrpcError catch (e) {
+      throw HavenoError(e.message ?? e.toString(), e.code);
+    }
+  }
+
   // Trades
   // ---------------------------------------------------------------------
 
@@ -1071,17 +1228,18 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _tradesClient.getTrade(
-              GetTradeRequest()..tradeId = tradeId,
-              options: _opts))
-          .trade;
+        GetTradeRequest()..tradeId = tradeId,
+        options: _opts,
+      )).trade;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
   }
 
   /// Get trades, optionally filtered by [category].
-  Future<List<TradeInfo>> getTrades(
-      [GetTradesRequest_Category? category]) async {
+  Future<List<TradeInfo>> getTrades([
+    GetTradesRequest_Category? category,
+  ]) async {
     try {
       await _ensureChannel();
       final request = GetTradesRequest();
@@ -1097,8 +1255,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       await _tradesClient.confirmPaymentSent(
-          ConfirmPaymentSentRequest()..tradeId = tradeId,
-          options: _opts);
+        ConfirmPaymentSentRequest()..tradeId = tradeId,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -1109,8 +1268,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       await _tradesClient.confirmPaymentReceived(
-          ConfirmPaymentReceivedRequest()..tradeId = tradeId,
-          options: _opts);
+        ConfirmPaymentReceivedRequest()..tradeId = tradeId,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -1121,8 +1281,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       await _tradesClient.requestCancelTrade(
-          RequestCancelTradeRequest()..tradeId = tradeId,
-          options: _opts);
+        RequestCancelTradeRequest()..tradeId = tradeId,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -1133,8 +1294,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       await _tradesClient.confirmCancelTrade(
-          ConfirmCancelTradeRequest()..tradeId = tradeId,
-          options: _opts);
+        ConfirmCancelTradeRequest()..tradeId = tradeId,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -1145,8 +1307,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       await _tradesClient.declineCancelTrade(
-          DeclineCancelTradeRequest()..tradeId = tradeId,
-          options: _opts);
+        DeclineCancelTradeRequest()..tradeId = tradeId,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -1157,8 +1320,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       await _tradesClient.completeTrade(
-          CompleteTradeRequest()..tradeId = tradeId,
-          options: _opts);
+        CompleteTradeRequest()..tradeId = tradeId,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -1169,8 +1333,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _getTradeStatisticsClient.getTradeStatistics(
-              GetTradeStatisticsRequest(), options: _opts))
-          .tradeStatistics;
+        GetTradeStatisticsRequest(),
+        options: _opts,
+      )).tradeStatistics;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -1185,9 +1350,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _disputesClient.getDispute(
-              GetDisputeRequest()..tradeId = tradeId,
-              options: _opts))
-          .dispute;
+        GetDisputeRequest()..tradeId = tradeId,
+        options: _opts,
+      )).dispute;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -1198,8 +1363,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _disputesClient.getDisputes(
-              GetDisputesRequest(), options: _opts))
-          .disputes;
+        GetDisputesRequest(),
+        options: _opts,
+      )).disputes;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -1210,8 +1376,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       await _disputesClient.openDispute(
-          OpenDisputeRequest()..tradeId = tradeId,
-          options: _opts);
+        OpenDisputeRequest()..tradeId = tradeId,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -1219,14 +1386,17 @@ class HavenoClient {
 
   /// Resolve a dispute with the given winner.
   Future<void> resolveDispute(
-      String tradeId, DisputeResult_Winner winner) async {
+    String tradeId,
+    DisputeResult_Winner winner,
+  ) async {
     try {
       await _ensureChannel();
       await _disputesClient.resolveDispute(
-          ResolveDisputeRequest()
-            ..tradeId = tradeId
-            ..winner = winner,
-          options: _opts);
+        ResolveDisputeRequest()
+          ..tradeId = tradeId
+          ..winner = winner,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -1234,15 +1404,19 @@ class HavenoClient {
 
   /// Send a dispute chat message.
   Future<void> sendDisputeChatMessage(
-      String disputeId, String message, List<Attachment> attachments) async {
+    String disputeId,
+    String message,
+    List<Attachment> attachments,
+  ) async {
     try {
       await _ensureChannel();
       await _disputesClient.sendDisputeChatMessage(
-          SendDisputeChatMessageRequest()
-            ..disputeId = disputeId
-            ..message = message
-            ..attachments.addAll(attachments),
-          options: _opts);
+        SendDisputeChatMessageRequest()
+          ..disputeId = disputeId
+          ..message = message
+          ..attachments.addAll(attachments),
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -1253,9 +1427,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       return (await _tradesClient.getChatMessages(
-              GetChatMessagesRequest()..tradeId = disputeId,
-              options: _opts))
-          .message;
+        GetChatMessagesRequest()..tradeId = disputeId,
+        options: _opts,
+      )).message;
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -1268,14 +1442,16 @@ class HavenoClient {
   /// Add a notification listener, which receives every notification the
   /// daemon emits while the client is connected.
   Future<void> addNotificationListener(
-      void Function(NotificationMessage) listener) async {
+    void Function(NotificationMessage) listener,
+  ) async {
     _notificationListeners.add(listener);
     await _updateNotificationListenerRegistration();
   }
 
   /// Remove a notification listener.
   Future<void> removeNotificationListener(
-      void Function(NotificationMessage) listener) async {
+    void Function(NotificationMessage) listener,
+  ) async {
     _notificationListeners.remove(listener);
     await _updateNotificationListenerRegistration();
   }
@@ -1285,8 +1461,9 @@ class HavenoClient {
     try {
       await _ensureChannel();
       await _notificationsClient.sendNotification(
-          SendNotificationRequest()..notification = notification,
-          options: _opts);
+        SendNotificationRequest()..notification = notification,
+        options: _opts,
+      );
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -1296,14 +1473,16 @@ class HavenoClient {
     await _ensureChannel();
     final shouldListen = _notificationListeners.isNotEmpty;
     if (shouldListen && _notificationSubscription == null) {
-      final stream = _notificationsClient
-          .registerNotificationListener(
-              RegisterNotificationListenerRequest(),
-              options: _opts);
-      _notificationSubscription = stream.listen(_onNotification,
-          onError: (Object e) {
-        _notificationSubscription = null;
-      });
+      final stream = _notificationsClient.registerNotificationListener(
+        RegisterNotificationListenerRequest(),
+        options: _opts,
+      );
+      _notificationSubscription = stream.listen(
+        _onNotification,
+        onError: (Object e) {
+          _notificationSubscription = null;
+        },
+      );
     } else if (!shouldListen && _notificationSubscription != null) {
       await _notificationSubscription!.cancel();
       _notificationSubscription = null;

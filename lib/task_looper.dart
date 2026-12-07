@@ -8,7 +8,7 @@ class TaskLooper {
   bool _isStarted = false;
 
   TaskLooper(this._task, {Duration interval = const Duration(seconds: 10)})
-      : _interval = interval;
+    : _interval = interval;
 
   /// Whether the looper is running.
   bool get isStarted => _isStarted;
@@ -31,7 +31,6 @@ class TaskLooper {
       _run();
     });
   }
-
 
   /// Stop the loop.
   void stop() {

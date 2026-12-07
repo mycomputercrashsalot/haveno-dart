@@ -18,6 +18,32 @@ Future<void> main() async {
 }
 ```
 
+## Install
+
+```sh
+dart pub add haveno_dart_rpc
+```
+
+## Documentation
+
+Every method of `HavenoClient` carries a doc comment. The package covers the
+daemon's gRPC surface with the same method names as
+[haveno-ts](https://github.com/haveno-dex/haveno-ts), so the TypeScript
+documentation transfers directly.
+
+The quickstart walks a brand new project to its first call in five minutes:
+[example/quickstart.dart](example/quickstart.dart).
+
+## Testing
+
+```sh
+dart test
+```
+
+The suite covers the client construction, the unit conversions, the task
+looper, the error surfaces, the proto serialization round-trips, and the
+haveno-ts parity of the method surface.
+
 ## License
 
 Apache License 2.0.

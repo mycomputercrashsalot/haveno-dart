@@ -7,8 +7,10 @@ void main() {
     final client = HavenoClient('http://localhost:8080', 'password');
     expect(client.url, 'http://localhost:8080');
     expect(() => HavenoClient('', 'password'), throwsA(isA<HavenoError>()));
-    expect(() => HavenoClient('http://localhost:8080', ''),
-        throwsA(isA<HavenoError>()));
+    expect(
+      () => HavenoClient('http://localhost:8080', ''),
+      throwsA(isA<HavenoError>()),
+    );
   });
 
   test('the utility conversions round-trip', () {
@@ -19,8 +21,10 @@ void main() {
 
   test('the looper starts and stops', () async {
     var runs = 0;
-    final looper =
-        TaskLooper(() async => runs++, interval: const Duration(milliseconds: 10));
+    final looper = TaskLooper(
+      () async => runs++,
+      interval: const Duration(milliseconds: 10),
+    );
     looper.start();
     await Future<void>.delayed(const Duration(milliseconds: 60));
     looper.stop();
