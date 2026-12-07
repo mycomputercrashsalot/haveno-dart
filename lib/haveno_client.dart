@@ -628,7 +628,7 @@ class HavenoClient {
   Future<XmrNodeSettings> getXmrNodeSettings() async => getMoneroNodeSettings();
 
   /// Start the built-in Monero node with the given settings.
-  Future<void> startXmrNode(XmrNodeSettings settings) async {
+  Future<void> startMoneroNode(XmrNodeSettings settings) async {
     try {
       await _ensureChannel();
       await _xmrNodeClient.startXmrNode(
@@ -640,8 +640,13 @@ class HavenoClient {
     }
   }
 
+  /// Deprecated alias of [startMoneroNode].
+  @Deprecated('Use startMoneroNode instead')
+  Future<void> startXmrNode(XmrNodeSettings settings) async =>
+      startMoneroNode(settings);
+
   /// Stop the built-in Monero node.
-  Future<void> stopXmrNode() async {
+  Future<void> stopMoneroNode() async {
     try {
       await _ensureChannel();
       await _xmrNodeClient.stopXmrNode(StopXmrNodeRequest(), options: _opts);
@@ -649,6 +654,10 @@ class HavenoClient {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
   }
+
+  /// Deprecated alias of [stopMoneroNode].
+  @Deprecated('Use stopMoneroNode instead')
+  Future<void> stopXmrNode() async => stopMoneroNode();
 
   // ---------------------------------------------------------------------
   // Dispute agents
@@ -915,6 +924,25 @@ class HavenoClient {
         GetPaymentAccountFormRequest()..paymentMethodId = paymentMethodId,
         options: _opts,
       )).paymentAccountForm;
+    } on GrpcError catch (e) {
+      throw HavenoError(e.message ?? e.toString(), e.code);
+    }
+  }
+
+  /// Create a payment account from a completed form.
+  /// Validate a field of a payment account form.
+  Future<void> validateFormField(
+    PaymentAccountForm form,
+    PaymentAccountFormField_FieldId fieldId,
+    String value,
+  ) async {
+    try {
+      await _ensureChannel();
+      final request = ValidateFormFieldRequest()
+        ..form = form
+        ..fieldId = fieldId
+        ..value = value;
+      await _paymentAccountsClient.validateFormField(request, options: _opts);
     } on GrpcError catch (e) {
       throw HavenoError(e.message ?? e.toString(), e.code);
     }
@@ -1581,6 +1609,7 @@ class EditOfferConfig {
   /// Extra information shown with the offer.
   final String? extraInfo;
 
+  /// Creates a config for editing an offer.
   EditOfferConfig({
     required this.offerId,
     this.assetCode,

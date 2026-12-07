@@ -22,6 +22,7 @@ export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
 
 export 'grpc.pbenum.dart';
 
+/// @nodoc
 class GetMethodHelpRequest extends $pb.GeneratedMessage {
   factory GetMethodHelpRequest({
     $core.String? methodName,
@@ -81,6 +82,7 @@ class GetMethodHelpRequest extends $pb.GeneratedMessage {
   void clearMethodName() => $_clearField(1);
 }
 
+/// @nodoc
 class GetMethodHelpReply extends $pb.GeneratedMessage {
   factory GetMethodHelpReply({
     $core.String? methodHelp,
@@ -139,6 +141,7 @@ class GetMethodHelpReply extends $pb.GeneratedMessage {
   void clearMethodHelp() => $_clearField(1);
 }
 
+/// @nodoc
 class GetVersionRequest extends $pb.GeneratedMessage {
   factory GetVersionRequest() => GetVersionRequest._();
 
@@ -181,6 +184,7 @@ class GetVersionRequest extends $pb.GeneratedMessage {
   static GetVersionRequest? _defaultInstance;
 }
 
+/// @nodoc
 class GetVersionReply extends $pb.GeneratedMessage {
   factory GetVersionReply({
     $core.String? version,
@@ -239,6 +243,7 @@ class GetVersionReply extends $pb.GeneratedMessage {
   void clearVersion() => $_clearField(1);
 }
 
+/// @nodoc
 class AccountExistsRequest extends $pb.GeneratedMessage {
   factory AccountExistsRequest() => AccountExistsRequest._();
 
@@ -282,6 +287,7 @@ class AccountExistsRequest extends $pb.GeneratedMessage {
   static AccountExistsRequest? _defaultInstance;
 }
 
+/// @nodoc
 class AccountExistsReply extends $pb.GeneratedMessage {
   factory AccountExistsReply({
     $core.bool? accountExists,
@@ -340,6 +346,7 @@ class AccountExistsReply extends $pb.GeneratedMessage {
   void clearAccountExists() => $_clearField(1);
 }
 
+/// @nodoc
 class IsAccountOpenRequest extends $pb.GeneratedMessage {
   factory IsAccountOpenRequest() => IsAccountOpenRequest._();
 
@@ -383,6 +390,7 @@ class IsAccountOpenRequest extends $pb.GeneratedMessage {
   static IsAccountOpenRequest? _defaultInstance;
 }
 
+/// @nodoc
 class IsAccountOpenReply extends $pb.GeneratedMessage {
   factory IsAccountOpenReply({
     $core.bool? isAccountOpen,
@@ -441,6 +449,7 @@ class IsAccountOpenReply extends $pb.GeneratedMessage {
   void clearIsAccountOpen() => $_clearField(1);
 }
 
+/// @nodoc
 class CreateAccountRequest extends $pb.GeneratedMessage {
   factory CreateAccountRequest({
     $core.String? password,
@@ -500,6 +509,7 @@ class CreateAccountRequest extends $pb.GeneratedMessage {
   void clearPassword() => $_clearField(1);
 }
 
+/// @nodoc
 class CreateAccountReply extends $pb.GeneratedMessage {
   factory CreateAccountReply() => CreateAccountReply._();
 
@@ -543,6 +553,7 @@ class CreateAccountReply extends $pb.GeneratedMessage {
 }
 
 /// Create the account with its main wallet restored from seed. Omit height and date to scan from genesis.
+/// @nodoc
 class CreateAccountFromSeedRequest extends $pb.GeneratedMessage {
   factory CreateAccountFromSeedRequest({
     $core.String? password,
@@ -645,6 +656,7 @@ class CreateAccountFromSeedRequest extends $pb.GeneratedMessage {
   void clearRestoreDate() => $_clearField(4);
 }
 
+/// @nodoc
 class CreateAccountFromSeedReply extends $pb.GeneratedMessage {
   factory CreateAccountFromSeedReply() => CreateAccountFromSeedReply._();
 
@@ -692,6 +704,7 @@ class CreateAccountFromSeedReply extends $pb.GeneratedMessage {
   static CreateAccountFromSeedReply? _defaultInstance;
 }
 
+/// @nodoc
 class OpenAccountRequest extends $pb.GeneratedMessage {
   factory OpenAccountRequest({
     $core.String? password,
@@ -750,6 +763,7 @@ class OpenAccountRequest extends $pb.GeneratedMessage {
   void clearPassword() => $_clearField(1);
 }
 
+/// @nodoc
 class OpenAccountReply extends $pb.GeneratedMessage {
   factory OpenAccountReply() => OpenAccountReply._();
 
@@ -792,6 +806,7 @@ class OpenAccountReply extends $pb.GeneratedMessage {
   static OpenAccountReply? _defaultInstance;
 }
 
+/// @nodoc
 class IsAppInitializedRequest extends $pb.GeneratedMessage {
   factory IsAppInitializedRequest() => IsAppInitializedRequest._();
 
@@ -836,6 +851,7 @@ class IsAppInitializedRequest extends $pb.GeneratedMessage {
   static IsAppInitializedRequest? _defaultInstance;
 }
 
+/// @nodoc
 class IsAppInitializedReply extends $pb.GeneratedMessage {
   factory IsAppInitializedReply({
     $core.bool? isAppInitialized,
@@ -896,6 +912,7 @@ class IsAppInitializedReply extends $pb.GeneratedMessage {
   void clearIsAppInitialized() => $_clearField(1);
 }
 
+/// @nodoc
 class ChangePasswordRequest extends $pb.GeneratedMessage {
   factory ChangePasswordRequest({
     $core.String? oldPassword,
@@ -968,6 +985,7 @@ class ChangePasswordRequest extends $pb.GeneratedMessage {
   void clearNewPassword() => $_clearField(2);
 }
 
+/// @nodoc
 class ChangePasswordReply extends $pb.GeneratedMessage {
   factory ChangePasswordReply({
     $core.Iterable<$core.String>? retainedWalletBackups,
@@ -1022,6 +1040,7 @@ class ChangePasswordReply extends $pb.GeneratedMessage {
   $pb.PbList<$core.String> get retainedWalletBackups => $_getList(0);
 }
 
+/// @nodoc
 class CloseAccountRequest extends $pb.GeneratedMessage {
   factory CloseAccountRequest() => CloseAccountRequest._();
 
@@ -1065,6 +1084,7 @@ class CloseAccountRequest extends $pb.GeneratedMessage {
   static CloseAccountRequest? _defaultInstance;
 }
 
+/// @nodoc
 class CloseAccountReply extends $pb.GeneratedMessage {
   factory CloseAccountReply() => CloseAccountReply._();
 
@@ -1107,6 +1127,7 @@ class CloseAccountReply extends $pb.GeneratedMessage {
   static CloseAccountReply? _defaultInstance;
 }
 
+/// @nodoc
 class DeleteAccountRequest extends $pb.GeneratedMessage {
   factory DeleteAccountRequest() => DeleteAccountRequest._();
 
@@ -1150,6 +1171,7 @@ class DeleteAccountRequest extends $pb.GeneratedMessage {
   static DeleteAccountRequest? _defaultInstance;
 }
 
+/// @nodoc
 class DeleteAccountReply extends $pb.GeneratedMessage {
   factory DeleteAccountReply() => DeleteAccountReply._();
 
@@ -1192,6 +1214,7 @@ class DeleteAccountReply extends $pb.GeneratedMessage {
   static DeleteAccountReply? _defaultInstance;
 }
 
+/// @nodoc
 class BackupAccountRequest extends $pb.GeneratedMessage {
   factory BackupAccountRequest() => BackupAccountRequest._();
 
@@ -1235,6 +1258,7 @@ class BackupAccountRequest extends $pb.GeneratedMessage {
   static BackupAccountRequest? _defaultInstance;
 }
 
+/// @nodoc
 class BackupAccountReply extends $pb.GeneratedMessage {
   factory BackupAccountReply({
     $core.List<$core.int>? zipBytes,
@@ -1294,6 +1318,7 @@ class BackupAccountReply extends $pb.GeneratedMessage {
   void clearZipBytes() => $_clearField(1);
 }
 
+/// @nodoc
 class RestoreAccountRequest extends $pb.GeneratedMessage {
   factory RestoreAccountRequest({
     $core.List<$core.int>? zipBytes,
@@ -1394,6 +1419,7 @@ class RestoreAccountRequest extends $pb.GeneratedMessage {
   void clearHasMore() => $_clearField(4);
 }
 
+/// @nodoc
 class RestoreAccountReply extends $pb.GeneratedMessage {
   factory RestoreAccountReply() => RestoreAccountReply._();
 
@@ -1439,6 +1465,7 @@ class RestoreAccountReply extends $pb.GeneratedMessage {
 
 /// Replace the main wallet from seed, cancel open offers, and restart. The old wallet is backed up for existing trades.
 /// Omit height and date to scan from genesis.
+/// @nodoc
 class RestoreXmrWalletFromSeedRequest extends $pb.GeneratedMessage {
   factory RestoreXmrWalletFromSeedRequest({
     $core.String? seed,
@@ -1529,6 +1556,7 @@ class RestoreXmrWalletFromSeedRequest extends $pb.GeneratedMessage {
   void clearRestoreDate() => $_clearField(3);
 }
 
+/// @nodoc
 class RestoreXmrWalletFromSeedReply extends $pb.GeneratedMessage {
   factory RestoreXmrWalletFromSeedReply() => RestoreXmrWalletFromSeedReply._();
 
@@ -1577,6 +1605,7 @@ class RestoreXmrWalletFromSeedReply extends $pb.GeneratedMessage {
   static RestoreXmrWalletFromSeedReply? _defaultInstance;
 }
 
+/// @nodoc
 class GetDisputesRequest extends $pb.GeneratedMessage {
   factory GetDisputesRequest() => GetDisputesRequest._();
 
@@ -1619,6 +1648,7 @@ class GetDisputesRequest extends $pb.GeneratedMessage {
   static GetDisputesRequest? _defaultInstance;
 }
 
+/// @nodoc
 class GetDisputesReply extends $pb.GeneratedMessage {
   factory GetDisputesReply({
     $core.Iterable<$1.Dispute>? disputes,
@@ -1672,6 +1702,7 @@ class GetDisputesReply extends $pb.GeneratedMessage {
   $pb.PbList<$1.Dispute> get disputes => $_getList(0);
 }
 
+/// @nodoc
 class GetDisputeRequest extends $pb.GeneratedMessage {
   factory GetDisputeRequest({
     $core.String? tradeId,
@@ -1730,6 +1761,7 @@ class GetDisputeRequest extends $pb.GeneratedMessage {
   void clearTradeId() => $_clearField(1);
 }
 
+/// @nodoc
 class GetDisputeReply extends $pb.GeneratedMessage {
   factory GetDisputeReply({
     $1.Dispute? dispute,
@@ -1791,6 +1823,7 @@ class GetDisputeReply extends $pb.GeneratedMessage {
   $1.Dispute ensureDispute() => $_ensure(0);
 }
 
+/// @nodoc
 class OpenDisputeRequest extends $pb.GeneratedMessage {
   factory OpenDisputeRequest({
     $core.String? tradeId,
@@ -1849,6 +1882,7 @@ class OpenDisputeRequest extends $pb.GeneratedMessage {
   void clearTradeId() => $_clearField(1);
 }
 
+/// @nodoc
 class OpenDisputeReply extends $pb.GeneratedMessage {
   factory OpenDisputeReply() => OpenDisputeReply._();
 
@@ -1891,6 +1925,7 @@ class OpenDisputeReply extends $pb.GeneratedMessage {
   static OpenDisputeReply? _defaultInstance;
 }
 
+/// @nodoc
 class ResolveDisputeReply extends $pb.GeneratedMessage {
   factory ResolveDisputeReply() => ResolveDisputeReply._();
 
@@ -1934,6 +1969,7 @@ class ResolveDisputeReply extends $pb.GeneratedMessage {
   static ResolveDisputeReply? _defaultInstance;
 }
 
+/// @nodoc
 class ResolveDisputeRequest extends $pb.GeneratedMessage {
   factory ResolveDisputeRequest({
     $core.String? tradeId,
@@ -2047,6 +2083,7 @@ class ResolveDisputeRequest extends $pb.GeneratedMessage {
   void clearCustomPayoutAmount() => $_clearField(5);
 }
 
+/// @nodoc
 class SendDisputeChatMessageRequest extends $pb.GeneratedMessage {
   factory SendDisputeChatMessageRequest({
     $core.String? disputeId,
@@ -2130,6 +2167,7 @@ class SendDisputeChatMessageRequest extends $pb.GeneratedMessage {
   $pb.PbList<$1.Attachment> get attachments => $_getList(2);
 }
 
+/// @nodoc
 class SendDisputeChatMessageReply extends $pb.GeneratedMessage {
   factory SendDisputeChatMessageReply() => SendDisputeChatMessageReply._();
 
@@ -2178,6 +2216,7 @@ class SendDisputeChatMessageReply extends $pb.GeneratedMessage {
   static SendDisputeChatMessageReply? _defaultInstance;
 }
 
+/// @nodoc
 class RegisterDisputeAgentRequest extends $pb.GeneratedMessage {
   factory RegisterDisputeAgentRequest({
     $core.String? disputeAgentType,
@@ -2254,6 +2293,7 @@ class RegisterDisputeAgentRequest extends $pb.GeneratedMessage {
   void clearRegistrationKey() => $_clearField(2);
 }
 
+/// @nodoc
 class RegisterDisputeAgentReply extends $pb.GeneratedMessage {
   factory RegisterDisputeAgentReply() => RegisterDisputeAgentReply._();
 
@@ -2300,6 +2340,7 @@ class RegisterDisputeAgentReply extends $pb.GeneratedMessage {
   static RegisterDisputeAgentReply? _defaultInstance;
 }
 
+/// @nodoc
 class UnregisterDisputeAgentRequest extends $pb.GeneratedMessage {
   factory UnregisterDisputeAgentRequest({
     $core.String? disputeAgentType,
@@ -2364,6 +2405,7 @@ class UnregisterDisputeAgentRequest extends $pb.GeneratedMessage {
   void clearDisputeAgentType() => $_clearField(1);
 }
 
+/// @nodoc
 class UnregisterDisputeAgentReply extends $pb.GeneratedMessage {
   factory UnregisterDisputeAgentReply() => UnregisterDisputeAgentReply._();
 
@@ -2412,6 +2454,7 @@ class UnregisterDisputeAgentReply extends $pb.GeneratedMessage {
   static UnregisterDisputeAgentReply? _defaultInstance;
 }
 
+/// @nodoc
 class RegisterNotificationListenerRequest extends $pb.GeneratedMessage {
   factory RegisterNotificationListenerRequest() =>
       RegisterNotificationListenerRequest._();
@@ -2463,6 +2506,7 @@ class RegisterNotificationListenerRequest extends $pb.GeneratedMessage {
   static RegisterNotificationListenerRequest? _defaultInstance;
 }
 
+/// @nodoc
 class NotificationMessage extends $pb.GeneratedMessage {
   factory NotificationMessage({
     $core.String? id,
@@ -2616,6 +2660,7 @@ class NotificationMessage extends $pb.GeneratedMessage {
   $1.Alert ensureAlert() => $_ensure(7);
 }
 
+/// @nodoc
 class SendNotificationRequest extends $pb.GeneratedMessage {
   factory SendNotificationRequest({
     NotificationMessage? notification,
@@ -2679,6 +2724,7 @@ class SendNotificationRequest extends $pb.GeneratedMessage {
   NotificationMessage ensureNotification() => $_ensure(0);
 }
 
+/// @nodoc
 class SendNotificationReply extends $pb.GeneratedMessage {
   factory SendNotificationReply() => SendNotificationReply._();
 
@@ -2723,6 +2769,7 @@ class SendNotificationReply extends $pb.GeneratedMessage {
   static SendNotificationReply? _defaultInstance;
 }
 
+/// @nodoc
 class GetAlertRequest extends $pb.GeneratedMessage {
   factory GetAlertRequest() => GetAlertRequest._();
 
@@ -2765,6 +2812,7 @@ class GetAlertRequest extends $pb.GeneratedMessage {
   static GetAlertRequest? _defaultInstance;
 }
 
+/// @nodoc
 class GetAlertReply extends $pb.GeneratedMessage {
   factory GetAlertReply({
     $1.Alert? alert,
@@ -2826,6 +2874,7 @@ class GetAlertReply extends $pb.GeneratedMessage {
   $1.Alert ensureAlert() => $_ensure(0);
 }
 
+/// @nodoc
 class UrlConnection extends $pb.GeneratedMessage {
   factory UrlConnection({
     $core.String? url,
@@ -2949,6 +2998,7 @@ class UrlConnection extends $pb.GeneratedMessage {
   void clearAuthenticationStatus() => $_clearField(6);
 }
 
+/// @nodoc
 class AddConnectionRequest extends $pb.GeneratedMessage {
   factory AddConnectionRequest({
     UrlConnection? connection,
@@ -3011,6 +3061,7 @@ class AddConnectionRequest extends $pb.GeneratedMessage {
   UrlConnection ensureConnection() => $_ensure(0);
 }
 
+/// @nodoc
 class AddConnectionReply extends $pb.GeneratedMessage {
   factory AddConnectionReply() => AddConnectionReply._();
 
@@ -3053,6 +3104,7 @@ class AddConnectionReply extends $pb.GeneratedMessage {
   static AddConnectionReply? _defaultInstance;
 }
 
+/// @nodoc
 class RemoveConnectionRequest extends $pb.GeneratedMessage {
   factory RemoveConnectionRequest({
     $core.String? url,
@@ -3113,6 +3165,7 @@ class RemoveConnectionRequest extends $pb.GeneratedMessage {
   void clearUrl() => $_clearField(1);
 }
 
+/// @nodoc
 class RemoveConnectionReply extends $pb.GeneratedMessage {
   factory RemoveConnectionReply() => RemoveConnectionReply._();
 
@@ -3157,6 +3210,7 @@ class RemoveConnectionReply extends $pb.GeneratedMessage {
   static RemoveConnectionReply? _defaultInstance;
 }
 
+/// @nodoc
 class GetConnectionRequest extends $pb.GeneratedMessage {
   factory GetConnectionRequest() => GetConnectionRequest._();
 
@@ -3200,6 +3254,7 @@ class GetConnectionRequest extends $pb.GeneratedMessage {
   static GetConnectionRequest? _defaultInstance;
 }
 
+/// @nodoc
 class GetConnectionReply extends $pb.GeneratedMessage {
   factory GetConnectionReply({
     UrlConnection? connection,
@@ -3261,6 +3316,7 @@ class GetConnectionReply extends $pb.GeneratedMessage {
   UrlConnection ensureConnection() => $_ensure(0);
 }
 
+/// @nodoc
 class GetConnectionsRequest extends $pb.GeneratedMessage {
   factory GetConnectionsRequest() => GetConnectionsRequest._();
 
@@ -3305,6 +3361,7 @@ class GetConnectionsRequest extends $pb.GeneratedMessage {
   static GetConnectionsRequest? _defaultInstance;
 }
 
+/// @nodoc
 class GetConnectionsReply extends $pb.GeneratedMessage {
   factory GetConnectionsReply({
     $core.Iterable<UrlConnection>? connections,
@@ -3359,6 +3416,7 @@ class GetConnectionsReply extends $pb.GeneratedMessage {
   $pb.PbList<UrlConnection> get connections => $_getList(0);
 }
 
+/// @nodoc
 class SetConnectionRequest extends $pb.GeneratedMessage {
   factory SetConnectionRequest({
     $core.String? url,
@@ -3433,6 +3491,7 @@ class SetConnectionRequest extends $pb.GeneratedMessage {
   UrlConnection ensureConnection() => $_ensure(1);
 }
 
+/// @nodoc
 class SetConnectionReply extends $pb.GeneratedMessage {
   factory SetConnectionReply() => SetConnectionReply._();
 
@@ -3475,6 +3534,7 @@ class SetConnectionReply extends $pb.GeneratedMessage {
   static SetConnectionReply? _defaultInstance;
 }
 
+/// @nodoc
 class CheckConnectionRequest extends $pb.GeneratedMessage {
   factory CheckConnectionRequest() => CheckConnectionRequest._();
 
@@ -3519,6 +3579,7 @@ class CheckConnectionRequest extends $pb.GeneratedMessage {
   static CheckConnectionRequest? _defaultInstance;
 }
 
+/// @nodoc
 class CheckConnectionReply extends $pb.GeneratedMessage {
   factory CheckConnectionReply({
     UrlConnection? connection,
@@ -3581,6 +3642,7 @@ class CheckConnectionReply extends $pb.GeneratedMessage {
   UrlConnection ensureConnection() => $_ensure(0);
 }
 
+/// @nodoc
 class GetBestConnectionRequest extends $pb.GeneratedMessage {
   factory GetBestConnectionRequest() => GetBestConnectionRequest._();
 
@@ -3626,6 +3688,7 @@ class GetBestConnectionRequest extends $pb.GeneratedMessage {
   static GetBestConnectionRequest? _defaultInstance;
 }
 
+/// @nodoc
 class GetBestConnectionReply extends $pb.GeneratedMessage {
   factory GetBestConnectionReply({
     UrlConnection? connection,
@@ -3689,6 +3752,7 @@ class GetBestConnectionReply extends $pb.GeneratedMessage {
   UrlConnection ensureConnection() => $_ensure(0);
 }
 
+/// @nodoc
 class SetAutoSwitchRequest extends $pb.GeneratedMessage {
   factory SetAutoSwitchRequest({
     $core.bool? autoSwitch,
@@ -3748,6 +3812,7 @@ class SetAutoSwitchRequest extends $pb.GeneratedMessage {
   void clearAutoSwitch() => $_clearField(1);
 }
 
+/// @nodoc
 class SetAutoSwitchReply extends $pb.GeneratedMessage {
   factory SetAutoSwitchReply() => SetAutoSwitchReply._();
 
@@ -3790,6 +3855,7 @@ class SetAutoSwitchReply extends $pb.GeneratedMessage {
   static SetAutoSwitchReply? _defaultInstance;
 }
 
+/// @nodoc
 class GetAutoSwitchRequest extends $pb.GeneratedMessage {
   factory GetAutoSwitchRequest() => GetAutoSwitchRequest._();
 
@@ -3833,6 +3899,7 @@ class GetAutoSwitchRequest extends $pb.GeneratedMessage {
   static GetAutoSwitchRequest? _defaultInstance;
 }
 
+/// @nodoc
 class GetAutoSwitchReply extends $pb.GeneratedMessage {
   factory GetAutoSwitchReply({
     $core.bool? autoSwitch,
@@ -3891,6 +3958,7 @@ class GetAutoSwitchReply extends $pb.GeneratedMessage {
   void clearAutoSwitch() => $_clearField(1);
 }
 
+/// @nodoc
 class IsXmrNodeOnlineRequest extends $pb.GeneratedMessage {
   factory IsXmrNodeOnlineRequest() => IsXmrNodeOnlineRequest._();
 
@@ -3935,6 +4003,7 @@ class IsXmrNodeOnlineRequest extends $pb.GeneratedMessage {
   static IsXmrNodeOnlineRequest? _defaultInstance;
 }
 
+/// @nodoc
 class IsXmrNodeOnlineReply extends $pb.GeneratedMessage {
   factory IsXmrNodeOnlineReply({
     $core.bool? isRunning,
@@ -3994,6 +4063,7 @@ class IsXmrNodeOnlineReply extends $pb.GeneratedMessage {
   void clearIsRunning() => $_clearField(1);
 }
 
+/// @nodoc
 class GetXmrNodeSettingsRequest extends $pb.GeneratedMessage {
   factory GetXmrNodeSettingsRequest() => GetXmrNodeSettingsRequest._();
 
@@ -4040,6 +4110,7 @@ class GetXmrNodeSettingsRequest extends $pb.GeneratedMessage {
   static GetXmrNodeSettingsRequest? _defaultInstance;
 }
 
+/// @nodoc
 class GetXmrNodeSettingsReply extends $pb.GeneratedMessage {
   factory GetXmrNodeSettingsReply({
     $1.XmrNodeSettings? settings,
@@ -4103,6 +4174,7 @@ class GetXmrNodeSettingsReply extends $pb.GeneratedMessage {
   $1.XmrNodeSettings ensureSettings() => $_ensure(0);
 }
 
+/// @nodoc
 class StartXmrNodeRequest extends $pb.GeneratedMessage {
   factory StartXmrNodeRequest({
     $1.XmrNodeSettings? settings,
@@ -4165,6 +4237,7 @@ class StartXmrNodeRequest extends $pb.GeneratedMessage {
   $1.XmrNodeSettings ensureSettings() => $_ensure(0);
 }
 
+/// @nodoc
 class StartXmrNodeReply extends $pb.GeneratedMessage {
   factory StartXmrNodeReply() => StartXmrNodeReply._();
 
@@ -4207,6 +4280,7 @@ class StartXmrNodeReply extends $pb.GeneratedMessage {
   static StartXmrNodeReply? _defaultInstance;
 }
 
+/// @nodoc
 class StopXmrNodeRequest extends $pb.GeneratedMessage {
   factory StopXmrNodeRequest() => StopXmrNodeRequest._();
 
@@ -4249,6 +4323,7 @@ class StopXmrNodeRequest extends $pb.GeneratedMessage {
   static StopXmrNodeRequest? _defaultInstance;
 }
 
+/// @nodoc
 class StopXmrNodeReply extends $pb.GeneratedMessage {
   factory StopXmrNodeReply() => StopXmrNodeReply._();
 
@@ -4291,6 +4366,7 @@ class StopXmrNodeReply extends $pb.GeneratedMessage {
   static StopXmrNodeReply? _defaultInstance;
 }
 
+/// @nodoc
 class GetOfferRequest extends $pb.GeneratedMessage {
   factory GetOfferRequest({
     $core.String? id,
@@ -4349,6 +4425,7 @@ class GetOfferRequest extends $pb.GeneratedMessage {
   void clearId() => $_clearField(1);
 }
 
+/// @nodoc
 class GetOfferReply extends $pb.GeneratedMessage {
   factory GetOfferReply({
     OfferInfo? offer,
@@ -4410,6 +4487,7 @@ class GetOfferReply extends $pb.GeneratedMessage {
   OfferInfo ensureOffer() => $_ensure(0);
 }
 
+/// @nodoc
 class GetMyOfferRequest extends $pb.GeneratedMessage {
   factory GetMyOfferRequest({
     $core.String? id,
@@ -4468,6 +4546,7 @@ class GetMyOfferRequest extends $pb.GeneratedMessage {
   void clearId() => $_clearField(1);
 }
 
+/// @nodoc
 class GetMyOfferReply extends $pb.GeneratedMessage {
   factory GetMyOfferReply({
     OfferInfo? offer,
@@ -4529,6 +4608,7 @@ class GetMyOfferReply extends $pb.GeneratedMessage {
   OfferInfo ensureOffer() => $_ensure(0);
 }
 
+/// @nodoc
 class GetOffersRequest extends $pb.GeneratedMessage {
   factory GetOffersRequest({
     $core.String? direction,
@@ -4599,6 +4679,7 @@ class GetOffersRequest extends $pb.GeneratedMessage {
   void clearCurrencyCode() => $_clearField(2);
 }
 
+/// @nodoc
 class GetOffersReply extends $pb.GeneratedMessage {
   factory GetOffersReply({
     $core.Iterable<OfferInfo>? offers,
@@ -4652,6 +4733,7 @@ class GetOffersReply extends $pb.GeneratedMessage {
   $pb.PbList<OfferInfo> get offers => $_getList(0);
 }
 
+/// @nodoc
 class GetMyOffersRequest extends $pb.GeneratedMessage {
   factory GetMyOffersRequest({
     $core.String? direction,
@@ -4722,6 +4804,7 @@ class GetMyOffersRequest extends $pb.GeneratedMessage {
   void clearCurrencyCode() => $_clearField(2);
 }
 
+/// @nodoc
 class GetMyOffersReply extends $pb.GeneratedMessage {
   factory GetMyOffersReply({
     $core.Iterable<OfferInfo>? offers,
@@ -4775,6 +4858,7 @@ class GetMyOffersReply extends $pb.GeneratedMessage {
   $pb.PbList<OfferInfo> get offers => $_getList(0);
 }
 
+/// @nodoc
 class PostOfferRequest extends $pb.GeneratedMessage {
   factory PostOfferRequest({
     $core.String? currencyCode,
@@ -5022,6 +5106,7 @@ class PostOfferRequest extends $pb.GeneratedMessage {
   void clearRequireSignedTaker() => $_clearField(16);
 }
 
+/// @nodoc
 class PostOfferReply extends $pb.GeneratedMessage {
   factory PostOfferReply({
     OfferInfo? offer,
@@ -5083,6 +5168,7 @@ class PostOfferReply extends $pb.GeneratedMessage {
   OfferInfo ensureOffer() => $_ensure(0);
 }
 
+/// @nodoc
 class EditOfferRequest extends $pb.GeneratedMessage {
   factory EditOfferRequest({
     $core.String? offerId,
@@ -5227,6 +5313,7 @@ class EditOfferRequest extends $pb.GeneratedMessage {
   void clearExtraInfo() => $_clearField(8);
 }
 
+/// @nodoc
 class EditOfferReply extends $pb.GeneratedMessage {
   factory EditOfferReply({
     OfferInfo? offer,
@@ -5288,6 +5375,7 @@ class EditOfferReply extends $pb.GeneratedMessage {
   OfferInfo ensureOffer() => $_ensure(0);
 }
 
+/// @nodoc
 class DeactivateOfferRequest extends $pb.GeneratedMessage {
   factory DeactivateOfferRequest({
     $core.String? offerId,
@@ -5348,6 +5436,7 @@ class DeactivateOfferRequest extends $pb.GeneratedMessage {
   void clearOfferId() => $_clearField(1);
 }
 
+/// @nodoc
 class DeactivateOfferReply extends $pb.GeneratedMessage {
   factory DeactivateOfferReply() => DeactivateOfferReply._();
 
@@ -5391,6 +5480,7 @@ class DeactivateOfferReply extends $pb.GeneratedMessage {
   static DeactivateOfferReply? _defaultInstance;
 }
 
+/// @nodoc
 class ActivateOfferRequest extends $pb.GeneratedMessage {
   factory ActivateOfferRequest({
     $core.String? offerId,
@@ -5450,6 +5540,7 @@ class ActivateOfferRequest extends $pb.GeneratedMessage {
   void clearOfferId() => $_clearField(1);
 }
 
+/// @nodoc
 class ActivateOfferReply extends $pb.GeneratedMessage {
   factory ActivateOfferReply() => ActivateOfferReply._();
 
@@ -5492,6 +5583,7 @@ class ActivateOfferReply extends $pb.GeneratedMessage {
   static ActivateOfferReply? _defaultInstance;
 }
 
+/// @nodoc
 class CancelOfferRequest extends $pb.GeneratedMessage {
   factory CancelOfferRequest({
     $core.String? id,
@@ -5550,6 +5642,7 @@ class CancelOfferRequest extends $pb.GeneratedMessage {
   void clearId() => $_clearField(1);
 }
 
+/// @nodoc
 class CancelOfferReply extends $pb.GeneratedMessage {
   factory CancelOfferReply() => CancelOfferReply._();
 
@@ -5592,6 +5685,7 @@ class CancelOfferReply extends $pb.GeneratedMessage {
   static CancelOfferReply? _defaultInstance;
 }
 
+/// @nodoc
 class OfferInfo extends $pb.GeneratedMessage {
   factory OfferInfo({
     $core.String? id,
@@ -6101,6 +6195,7 @@ class OfferInfo extends $pb.GeneratedMessage {
   void clearRequireSignedTaker() => $_clearField(38);
 }
 
+/// @nodoc
 class AvailabilityResultWithDescription extends $pb.GeneratedMessage {
   factory AvailabilityResultWithDescription({
     $1.AvailabilityResult? availabilityResult,
@@ -6180,6 +6275,7 @@ class AvailabilityResultWithDescription extends $pb.GeneratedMessage {
   void clearDescription() => $_clearField(2);
 }
 
+/// @nodoc
 class CreatePaymentAccountRequest extends $pb.GeneratedMessage {
   factory CreatePaymentAccountRequest({
     $1.PaymentAccountForm? paymentAccountForm,
@@ -6261,6 +6357,7 @@ class CreatePaymentAccountRequest extends $pb.GeneratedMessage {
   void clearPaymentAccountFormAsJson() => $_clearField(2);
 }
 
+/// @nodoc
 class CreatePaymentAccountReply extends $pb.GeneratedMessage {
   factory CreatePaymentAccountReply({
     $1.PaymentAccount? paymentAccount,
@@ -6326,6 +6423,7 @@ class CreatePaymentAccountReply extends $pb.GeneratedMessage {
   $1.PaymentAccount ensurePaymentAccount() => $_ensure(0);
 }
 
+/// @nodoc
 class GetPaymentAccountsRequest extends $pb.GeneratedMessage {
   factory GetPaymentAccountsRequest() => GetPaymentAccountsRequest._();
 
@@ -6372,6 +6470,7 @@ class GetPaymentAccountsRequest extends $pb.GeneratedMessage {
   static GetPaymentAccountsRequest? _defaultInstance;
 }
 
+/// @nodoc
 class GetPaymentAccountsReply extends $pb.GeneratedMessage {
   factory GetPaymentAccountsReply({
     $core.Iterable<$1.PaymentAccount>? paymentAccounts,
@@ -6427,6 +6526,7 @@ class GetPaymentAccountsReply extends $pb.GeneratedMessage {
   $pb.PbList<$1.PaymentAccount> get paymentAccounts => $_getList(0);
 }
 
+/// @nodoc
 class GetPaymentMethodsRequest extends $pb.GeneratedMessage {
   factory GetPaymentMethodsRequest() => GetPaymentMethodsRequest._();
 
@@ -6472,6 +6572,7 @@ class GetPaymentMethodsRequest extends $pb.GeneratedMessage {
   static GetPaymentMethodsRequest? _defaultInstance;
 }
 
+/// @nodoc
 class GetPaymentMethodsReply extends $pb.GeneratedMessage {
   factory GetPaymentMethodsReply({
     $core.Iterable<$1.PaymentMethod>? paymentMethods,
@@ -6527,6 +6628,7 @@ class GetPaymentMethodsReply extends $pb.GeneratedMessage {
   $pb.PbList<$1.PaymentMethod> get paymentMethods => $_getList(0);
 }
 
+/// @nodoc
 class GetPaymentAccountFormRequest extends $pb.GeneratedMessage {
   factory GetPaymentAccountFormRequest({
     $core.String? paymentMethodId,
@@ -6609,6 +6711,7 @@ class GetPaymentAccountFormRequest extends $pb.GeneratedMessage {
   $1.PaymentAccountPayload ensurePaymentAccountPayload() => $_ensure(1);
 }
 
+/// @nodoc
 class GetPaymentAccountFormReply extends $pb.GeneratedMessage {
   factory GetPaymentAccountFormReply({
     $1.PaymentAccountForm? paymentAccountForm,
@@ -6676,6 +6779,7 @@ class GetPaymentAccountFormReply extends $pb.GeneratedMessage {
   $1.PaymentAccountForm ensurePaymentAccountForm() => $_ensure(0);
 }
 
+/// @nodoc
 class GetPaymentAccountFormAsJsonRequest extends $pb.GeneratedMessage {
   factory GetPaymentAccountFormAsJsonRequest({
     $core.String? paymentMethodId,
@@ -6741,6 +6845,7 @@ class GetPaymentAccountFormAsJsonRequest extends $pb.GeneratedMessage {
   void clearPaymentMethodId() => $_clearField(1);
 }
 
+/// @nodoc
 class GetPaymentAccountFormAsJsonReply extends $pb.GeneratedMessage {
   factory GetPaymentAccountFormAsJsonReply({
     $core.String? paymentAccountFormAsJson,
@@ -6807,6 +6912,7 @@ class GetPaymentAccountFormAsJsonReply extends $pb.GeneratedMessage {
   void clearPaymentAccountFormAsJson() => $_clearField(1);
 }
 
+/// @nodoc
 class CreateCryptoCurrencyPaymentAccountRequest extends $pb.GeneratedMessage {
   factory CreateCryptoCurrencyPaymentAccountRequest({
     $core.String? accountName,
@@ -6912,6 +7018,7 @@ class CreateCryptoCurrencyPaymentAccountRequest extends $pb.GeneratedMessage {
   void clearTradeInstant() => $_clearField(4);
 }
 
+/// @nodoc
 class DeletePaymentAccountRequest extends $pb.GeneratedMessage {
   factory DeletePaymentAccountRequest({
     $core.String? paymentAccountId,
@@ -6976,6 +7083,7 @@ class DeletePaymentAccountRequest extends $pb.GeneratedMessage {
   void clearPaymentAccountId() => $_clearField(1);
 }
 
+/// @nodoc
 class DeletePaymentAccountReply extends $pb.GeneratedMessage {
   factory DeletePaymentAccountReply() => DeletePaymentAccountReply._();
 
@@ -7022,6 +7130,7 @@ class DeletePaymentAccountReply extends $pb.GeneratedMessage {
   static DeletePaymentAccountReply? _defaultInstance;
 }
 
+/// @nodoc
 class CreateCryptoCurrencyPaymentAccountReply extends $pb.GeneratedMessage {
   factory CreateCryptoCurrencyPaymentAccountReply({
     $1.PaymentAccount? paymentAccount,
@@ -7093,6 +7202,7 @@ class CreateCryptoCurrencyPaymentAccountReply extends $pb.GeneratedMessage {
   $1.PaymentAccount ensurePaymentAccount() => $_ensure(0);
 }
 
+/// @nodoc
 class GetCryptoCurrencyPaymentMethodsRequest extends $pb.GeneratedMessage {
   factory GetCryptoCurrencyPaymentMethodsRequest() =>
       GetCryptoCurrencyPaymentMethodsRequest._();
@@ -7145,6 +7255,7 @@ class GetCryptoCurrencyPaymentMethodsRequest extends $pb.GeneratedMessage {
   static GetCryptoCurrencyPaymentMethodsRequest? _defaultInstance;
 }
 
+/// @nodoc
 class GetCryptoCurrencyPaymentMethodsReply extends $pb.GeneratedMessage {
   factory GetCryptoCurrencyPaymentMethodsReply({
     $core.Iterable<$1.PaymentMethod>? paymentMethods,
@@ -7206,6 +7317,7 @@ class GetCryptoCurrencyPaymentMethodsReply extends $pb.GeneratedMessage {
   $pb.PbList<$1.PaymentMethod> get paymentMethods => $_getList(0);
 }
 
+/// @nodoc
 class ValidateFormFieldRequest extends $pb.GeneratedMessage {
   factory ValidateFormFieldRequest({
     $1.PaymentAccountForm? form,
@@ -7296,6 +7408,7 @@ class ValidateFormFieldRequest extends $pb.GeneratedMessage {
   void clearValue() => $_clearField(3);
 }
 
+/// @nodoc
 class ValidateFormFieldReply extends $pb.GeneratedMessage {
   factory ValidateFormFieldReply() => ValidateFormFieldReply._();
 
@@ -7340,6 +7453,7 @@ class ValidateFormFieldReply extends $pb.GeneratedMessage {
   static ValidateFormFieldReply? _defaultInstance;
 }
 
+/// @nodoc
 class MarketPriceRequest extends $pb.GeneratedMessage {
   factory MarketPriceRequest({
     $core.String? currencyCode,
@@ -7398,6 +7512,7 @@ class MarketPriceRequest extends $pb.GeneratedMessage {
   void clearCurrencyCode() => $_clearField(1);
 }
 
+/// @nodoc
 class MarketPriceReply extends $pb.GeneratedMessage {
   factory MarketPriceReply({
     $core.double? price,
@@ -7456,6 +7571,7 @@ class MarketPriceReply extends $pb.GeneratedMessage {
   void clearPrice() => $_clearField(1);
 }
 
+/// @nodoc
 class MarketPricesRequest extends $pb.GeneratedMessage {
   factory MarketPricesRequest() => MarketPricesRequest._();
 
@@ -7499,6 +7615,7 @@ class MarketPricesRequest extends $pb.GeneratedMessage {
   static MarketPricesRequest? _defaultInstance;
 }
 
+/// @nodoc
 class MarketPricesReply extends $pb.GeneratedMessage {
   factory MarketPricesReply({
     $core.Iterable<MarketPriceInfo>? marketPrice,
@@ -7552,6 +7669,7 @@ class MarketPricesReply extends $pb.GeneratedMessage {
   $pb.PbList<MarketPriceInfo> get marketPrice => $_getList(0);
 }
 
+/// @nodoc
 class MarketPriceInfo extends $pb.GeneratedMessage {
   factory MarketPriceInfo({
     $core.String? currencyCode,
@@ -7622,6 +7740,7 @@ class MarketPriceInfo extends $pb.GeneratedMessage {
   void clearPrice() => $_clearField(2);
 }
 
+/// @nodoc
 class MarketDepthRequest extends $pb.GeneratedMessage {
   factory MarketDepthRequest({
     $core.String? currencyCode,
@@ -7680,6 +7799,7 @@ class MarketDepthRequest extends $pb.GeneratedMessage {
   void clearCurrencyCode() => $_clearField(1);
 }
 
+/// @nodoc
 class MarketDepthReply extends $pb.GeneratedMessage {
   factory MarketDepthReply({
     MarketDepthInfo? marketDepth,
@@ -7741,6 +7861,7 @@ class MarketDepthReply extends $pb.GeneratedMessage {
   MarketDepthInfo ensureMarketDepth() => $_ensure(0);
 }
 
+/// @nodoc
 class MarketDepthInfo extends $pb.GeneratedMessage {
   factory MarketDepthInfo({
     $core.String? currencyCode,
@@ -7824,6 +7945,7 @@ class MarketDepthInfo extends $pb.GeneratedMessage {
   $pb.PbList<$core.double> get sellDepth => $_getList(4);
 }
 
+/// @nodoc
 class GetTradeStatisticsRequest extends $pb.GeneratedMessage {
   factory GetTradeStatisticsRequest() => GetTradeStatisticsRequest._();
 
@@ -7870,6 +7992,7 @@ class GetTradeStatisticsRequest extends $pb.GeneratedMessage {
   static GetTradeStatisticsRequest? _defaultInstance;
 }
 
+/// @nodoc
 class GetTradeStatisticsReply extends $pb.GeneratedMessage {
   factory GetTradeStatisticsReply({
     $core.Iterable<$1.TradeStatistics3>? tradeStatistics,
@@ -7925,6 +8048,7 @@ class GetTradeStatisticsReply extends $pb.GeneratedMessage {
   $pb.PbList<$1.TradeStatistics3> get tradeStatistics => $_getList(0);
 }
 
+/// @nodoc
 class StopRequest extends $pb.GeneratedMessage {
   factory StopRequest() => StopRequest._();
 
@@ -7967,6 +8091,7 @@ class StopRequest extends $pb.GeneratedMessage {
   static StopRequest? _defaultInstance;
 }
 
+/// @nodoc
 class StopReply extends $pb.GeneratedMessage {
   factory StopReply() => StopReply._();
 
@@ -8007,6 +8132,7 @@ class StopReply extends $pb.GeneratedMessage {
   static StopReply? _defaultInstance;
 }
 
+/// @nodoc
 class TakeOfferRequest extends $pb.GeneratedMessage {
   factory TakeOfferRequest({
     $core.String? offerId,
@@ -8102,6 +8228,7 @@ class TakeOfferRequest extends $pb.GeneratedMessage {
   void clearChallenge() => $_clearField(4);
 }
 
+/// @nodoc
 class TakeOfferReply extends $pb.GeneratedMessage {
   factory TakeOfferReply({
     TradeInfo? trade,
@@ -8180,6 +8307,7 @@ class TakeOfferReply extends $pb.GeneratedMessage {
   AvailabilityResultWithDescription ensureFailureReason() => $_ensure(1);
 }
 
+/// @nodoc
 class ConfirmPaymentSentRequest extends $pb.GeneratedMessage {
   factory ConfirmPaymentSentRequest({
     $core.String? tradeId,
@@ -8242,6 +8370,7 @@ class ConfirmPaymentSentRequest extends $pb.GeneratedMessage {
   void clearTradeId() => $_clearField(1);
 }
 
+/// @nodoc
 class ConfirmPaymentSentReply extends $pb.GeneratedMessage {
   factory ConfirmPaymentSentReply() => ConfirmPaymentSentReply._();
 
@@ -8286,6 +8415,7 @@ class ConfirmPaymentSentReply extends $pb.GeneratedMessage {
   static ConfirmPaymentSentReply? _defaultInstance;
 }
 
+/// @nodoc
 class ConfirmPaymentReceivedRequest extends $pb.GeneratedMessage {
   factory ConfirmPaymentReceivedRequest({
     $core.String? tradeId,
@@ -8350,6 +8480,7 @@ class ConfirmPaymentReceivedRequest extends $pb.GeneratedMessage {
   void clearTradeId() => $_clearField(1);
 }
 
+/// @nodoc
 class ConfirmPaymentReceivedReply extends $pb.GeneratedMessage {
   factory ConfirmPaymentReceivedReply() => ConfirmPaymentReceivedReply._();
 
@@ -8398,6 +8529,7 @@ class ConfirmPaymentReceivedReply extends $pb.GeneratedMessage {
   static ConfirmPaymentReceivedReply? _defaultInstance;
 }
 
+/// @nodoc
 class RequestCancelTradeRequest extends $pb.GeneratedMessage {
   factory RequestCancelTradeRequest({
     $core.String? tradeId,
@@ -8460,6 +8592,7 @@ class RequestCancelTradeRequest extends $pb.GeneratedMessage {
   void clearTradeId() => $_clearField(1);
 }
 
+/// @nodoc
 class RequestCancelTradeReply extends $pb.GeneratedMessage {
   factory RequestCancelTradeReply() => RequestCancelTradeReply._();
 
@@ -8504,6 +8637,7 @@ class RequestCancelTradeReply extends $pb.GeneratedMessage {
   static RequestCancelTradeReply? _defaultInstance;
 }
 
+/// @nodoc
 class ConfirmCancelTradeRequest extends $pb.GeneratedMessage {
   factory ConfirmCancelTradeRequest({
     $core.String? tradeId,
@@ -8566,6 +8700,7 @@ class ConfirmCancelTradeRequest extends $pb.GeneratedMessage {
   void clearTradeId() => $_clearField(1);
 }
 
+/// @nodoc
 class ConfirmCancelTradeReply extends $pb.GeneratedMessage {
   factory ConfirmCancelTradeReply() => ConfirmCancelTradeReply._();
 
@@ -8610,6 +8745,7 @@ class ConfirmCancelTradeReply extends $pb.GeneratedMessage {
   static ConfirmCancelTradeReply? _defaultInstance;
 }
 
+/// @nodoc
 class DeclineCancelTradeRequest extends $pb.GeneratedMessage {
   factory DeclineCancelTradeRequest({
     $core.String? tradeId,
@@ -8672,6 +8808,7 @@ class DeclineCancelTradeRequest extends $pb.GeneratedMessage {
   void clearTradeId() => $_clearField(1);
 }
 
+/// @nodoc
 class DeclineCancelTradeReply extends $pb.GeneratedMessage {
   factory DeclineCancelTradeReply() => DeclineCancelTradeReply._();
 
@@ -8716,6 +8853,7 @@ class DeclineCancelTradeReply extends $pb.GeneratedMessage {
   static DeclineCancelTradeReply? _defaultInstance;
 }
 
+/// @nodoc
 class GetTradeRequest extends $pb.GeneratedMessage {
   factory GetTradeRequest({
     $core.String? tradeId,
@@ -8774,6 +8912,7 @@ class GetTradeRequest extends $pb.GeneratedMessage {
   void clearTradeId() => $_clearField(1);
 }
 
+/// @nodoc
 class GetTradeReply extends $pb.GeneratedMessage {
   factory GetTradeReply({
     TradeInfo? trade,
@@ -8835,6 +8974,7 @@ class GetTradeReply extends $pb.GeneratedMessage {
   TradeInfo ensureTrade() => $_ensure(0);
 }
 
+/// @nodoc
 class GetTradesRequest extends $pb.GeneratedMessage {
   factory GetTradesRequest({
     GetTradesRequest_Category? category,
@@ -8894,6 +9034,7 @@ class GetTradesRequest extends $pb.GeneratedMessage {
   void clearCategory() => $_clearField(1);
 }
 
+/// @nodoc
 class GetTradesReply extends $pb.GeneratedMessage {
   factory GetTradesReply({
     $core.Iterable<TradeInfo>? trades,
@@ -8947,6 +9088,7 @@ class GetTradesReply extends $pb.GeneratedMessage {
   $pb.PbList<TradeInfo> get trades => $_getList(0);
 }
 
+/// @nodoc
 class CompleteTradeRequest extends $pb.GeneratedMessage {
   factory CompleteTradeRequest({
     $core.String? tradeId,
@@ -9006,6 +9148,7 @@ class CompleteTradeRequest extends $pb.GeneratedMessage {
   void clearTradeId() => $_clearField(1);
 }
 
+/// @nodoc
 class CompleteTradeReply extends $pb.GeneratedMessage {
   factory CompleteTradeReply() => CompleteTradeReply._();
 
@@ -9048,6 +9191,7 @@ class CompleteTradeReply extends $pb.GeneratedMessage {
   static CompleteTradeReply? _defaultInstance;
 }
 
+/// @nodoc
 class WithdrawFundsRequest extends $pb.GeneratedMessage {
   factory WithdrawFundsRequest({
     $core.String? tradeId,
@@ -9131,6 +9275,7 @@ class WithdrawFundsRequest extends $pb.GeneratedMessage {
   void clearMemo() => $_clearField(3);
 }
 
+/// @nodoc
 class WithdrawFundsReply extends $pb.GeneratedMessage {
   factory WithdrawFundsReply() => WithdrawFundsReply._();
 
@@ -9173,6 +9318,7 @@ class WithdrawFundsReply extends $pb.GeneratedMessage {
   static WithdrawFundsReply? _defaultInstance;
 }
 
+/// @nodoc
 class GetChatMessagesRequest extends $pb.GeneratedMessage {
   factory GetChatMessagesRequest({
     $core.String? tradeId,
@@ -9233,6 +9379,7 @@ class GetChatMessagesRequest extends $pb.GeneratedMessage {
   void clearTradeId() => $_clearField(1);
 }
 
+/// @nodoc
 class GetChatMessagesReply extends $pb.GeneratedMessage {
   factory GetChatMessagesReply({
     $core.Iterable<$1.ChatMessage>? message,
@@ -9287,6 +9434,7 @@ class GetChatMessagesReply extends $pb.GeneratedMessage {
   $pb.PbList<$1.ChatMessage> get message => $_getList(0);
 }
 
+/// @nodoc
 class SendChatMessageRequest extends $pb.GeneratedMessage {
   factory SendChatMessageRequest({
     $core.String? tradeId,
@@ -9359,6 +9507,7 @@ class SendChatMessageRequest extends $pb.GeneratedMessage {
   void clearMessage() => $_clearField(2);
 }
 
+/// @nodoc
 class SendChatMessageReply extends $pb.GeneratedMessage {
   factory SendChatMessageReply() => SendChatMessageReply._();
 
@@ -9402,6 +9551,7 @@ class SendChatMessageReply extends $pb.GeneratedMessage {
   static SendChatMessageReply? _defaultInstance;
 }
 
+/// @nodoc
 class TradeInfo extends $pb.GeneratedMessage {
   factory TradeInfo({
     OfferInfo? offer,
@@ -10066,6 +10216,7 @@ class TradeInfo extends $pb.GeneratedMessage {
   void clearIsCancelSigned() => $_clearField(48);
 }
 
+/// @nodoc
 class ContractInfo extends $pb.GeneratedMessage {
   factory ContractInfo({
     $core.String? buyerNodeAddress,
@@ -10262,6 +10413,7 @@ class ContractInfo extends $pb.GeneratedMessage {
   void clearLockTime() => $_clearField(13);
 }
 
+/// @nodoc
 class GetBalancesRequest extends $pb.GeneratedMessage {
   factory GetBalancesRequest({
     $core.String? currencyCode,
@@ -10320,6 +10472,7 @@ class GetBalancesRequest extends $pb.GeneratedMessage {
   void clearCurrencyCode() => $_clearField(1);
 }
 
+/// @nodoc
 class GetBalancesReply extends $pb.GeneratedMessage {
   factory GetBalancesReply({
     BalancesInfo? balances,
@@ -10381,6 +10534,7 @@ class GetBalancesReply extends $pb.GeneratedMessage {
   BalancesInfo ensureBalances() => $_ensure(0);
 }
 
+/// @nodoc
 class GetXmrSeedRequest extends $pb.GeneratedMessage {
   factory GetXmrSeedRequest() => GetXmrSeedRequest._();
 
@@ -10423,6 +10577,7 @@ class GetXmrSeedRequest extends $pb.GeneratedMessage {
   static GetXmrSeedRequest? _defaultInstance;
 }
 
+/// @nodoc
 class GetXmrSeedReply extends $pb.GeneratedMessage {
   factory GetXmrSeedReply({
     $core.String? seed,
@@ -10481,6 +10636,7 @@ class GetXmrSeedReply extends $pb.GeneratedMessage {
   void clearSeed() => $_clearField(1);
 }
 
+/// @nodoc
 class GetXmrPrimaryAddressRequest extends $pb.GeneratedMessage {
   factory GetXmrPrimaryAddressRequest() => GetXmrPrimaryAddressRequest._();
 
@@ -10529,6 +10685,7 @@ class GetXmrPrimaryAddressRequest extends $pb.GeneratedMessage {
   static GetXmrPrimaryAddressRequest? _defaultInstance;
 }
 
+/// @nodoc
 class GetXmrPrimaryAddressReply extends $pb.GeneratedMessage {
   factory GetXmrPrimaryAddressReply({
     $core.String? primaryAddress,
@@ -10591,6 +10748,7 @@ class GetXmrPrimaryAddressReply extends $pb.GeneratedMessage {
   void clearPrimaryAddress() => $_clearField(1);
 }
 
+/// @nodoc
 class GetXmrNewSubaddressRequest extends $pb.GeneratedMessage {
   factory GetXmrNewSubaddressRequest() => GetXmrNewSubaddressRequest._();
 
@@ -10638,6 +10796,7 @@ class GetXmrNewSubaddressRequest extends $pb.GeneratedMessage {
   static GetXmrNewSubaddressRequest? _defaultInstance;
 }
 
+/// @nodoc
 class GetXmrNewSubaddressReply extends $pb.GeneratedMessage {
   factory GetXmrNewSubaddressReply({
     $core.String? subaddress,
@@ -10699,6 +10858,7 @@ class GetXmrNewSubaddressReply extends $pb.GeneratedMessage {
   void clearSubaddress() => $_clearField(1);
 }
 
+/// @nodoc
 class GetXmrTxsRequest extends $pb.GeneratedMessage {
   factory GetXmrTxsRequest() => GetXmrTxsRequest._();
 
@@ -10741,6 +10901,7 @@ class GetXmrTxsRequest extends $pb.GeneratedMessage {
   static GetXmrTxsRequest? _defaultInstance;
 }
 
+/// @nodoc
 class GetXmrTxsReply extends $pb.GeneratedMessage {
   factory GetXmrTxsReply({
     $core.Iterable<XmrTx>? txs,
@@ -10794,6 +10955,7 @@ class GetXmrTxsReply extends $pb.GeneratedMessage {
   $pb.PbList<XmrTx> get txs => $_getList(0);
 }
 
+/// @nodoc
 class XmrTx extends $pb.GeneratedMessage {
   factory XmrTx({
     $core.String? hash,
@@ -10948,6 +11110,7 @@ class XmrTx extends $pb.GeneratedMessage {
   void clearMetadata() => $_clearField(9);
 }
 
+/// @nodoc
 class XmrDestination extends $pb.GeneratedMessage {
   factory XmrDestination({
     $core.String? address,
@@ -11018,6 +11181,7 @@ class XmrDestination extends $pb.GeneratedMessage {
   void clearAmount() => $_clearField(2);
 }
 
+/// @nodoc
 class XmrIncomingTransfer extends $pb.GeneratedMessage {
   factory XmrIncomingTransfer({
     $core.String? amount,
@@ -11128,6 +11292,7 @@ class XmrIncomingTransfer extends $pb.GeneratedMessage {
   void clearNumSuggestedConfirmations() => $_clearField(5);
 }
 
+/// @nodoc
 class XmrOutgoingTransfer extends $pb.GeneratedMessage {
   factory XmrOutgoingTransfer({
     $core.String? amount,
@@ -11214,6 +11379,7 @@ class XmrOutgoingTransfer extends $pb.GeneratedMessage {
   $pb.PbList<XmrDestination> get destinations => $_getList(3);
 }
 
+/// @nodoc
 class CreateXmrTxRequest extends $pb.GeneratedMessage {
   factory CreateXmrTxRequest({
     $core.Iterable<XmrDestination>? destinations,
@@ -11267,6 +11433,7 @@ class CreateXmrTxRequest extends $pb.GeneratedMessage {
   $pb.PbList<XmrDestination> get destinations => $_getList(0);
 }
 
+/// @nodoc
 class CreateXmrTxReply extends $pb.GeneratedMessage {
   factory CreateXmrTxReply({
     XmrTx? tx,
@@ -11328,6 +11495,7 @@ class CreateXmrTxReply extends $pb.GeneratedMessage {
   XmrTx ensureTx() => $_ensure(0);
 }
 
+/// @nodoc
 class CreateXmrSweepTxsRequest extends $pb.GeneratedMessage {
   factory CreateXmrSweepTxsRequest({
     $core.String? address,
@@ -11389,6 +11557,7 @@ class CreateXmrSweepTxsRequest extends $pb.GeneratedMessage {
   void clearAddress() => $_clearField(1);
 }
 
+/// @nodoc
 class CreateXmrSweepTxsReply extends $pb.GeneratedMessage {
   factory CreateXmrSweepTxsReply({
     $core.Iterable<XmrTx>? txs,
@@ -11444,6 +11613,7 @@ class CreateXmrSweepTxsReply extends $pb.GeneratedMessage {
   $pb.PbList<XmrTx> get txs => $_getList(0);
 }
 
+/// @nodoc
 class RelayXmrTxsRequest extends $pb.GeneratedMessage {
   factory RelayXmrTxsRequest({
     $core.Iterable<$core.String>? metadatas,
@@ -11496,6 +11666,7 @@ class RelayXmrTxsRequest extends $pb.GeneratedMessage {
   $pb.PbList<$core.String> get metadatas => $_getList(0);
 }
 
+/// @nodoc
 class RelayXmrTxsReply extends $pb.GeneratedMessage {
   factory RelayXmrTxsReply({
     $core.Iterable<$core.String>? hashes,
@@ -11548,6 +11719,7 @@ class RelayXmrTxsReply extends $pb.GeneratedMessage {
   $pb.PbList<$core.String> get hashes => $_getList(0);
 }
 
+/// @nodoc
 class GetAddressBalanceRequest extends $pb.GeneratedMessage {
   factory GetAddressBalanceRequest({
     $core.String? address,
@@ -11609,6 +11781,7 @@ class GetAddressBalanceRequest extends $pb.GeneratedMessage {
   void clearAddress() => $_clearField(1);
 }
 
+/// @nodoc
 class GetAddressBalanceReply extends $pb.GeneratedMessage {
   factory GetAddressBalanceReply({
     AddressBalanceInfo? addressBalanceInfo,
@@ -11673,6 +11846,7 @@ class GetAddressBalanceReply extends $pb.GeneratedMessage {
   AddressBalanceInfo ensureAddressBalanceInfo() => $_ensure(0);
 }
 
+/// @nodoc
 class SendBtcRequest extends $pb.GeneratedMessage {
   factory SendBtcRequest({
     $core.String? address,
@@ -11767,6 +11941,7 @@ class SendBtcRequest extends $pb.GeneratedMessage {
   void clearMemo() => $_clearField(4);
 }
 
+/// @nodoc
 class GetFundingAddressesRequest extends $pb.GeneratedMessage {
   factory GetFundingAddressesRequest() => GetFundingAddressesRequest._();
 
@@ -11814,6 +11989,7 @@ class GetFundingAddressesRequest extends $pb.GeneratedMessage {
   static GetFundingAddressesRequest? _defaultInstance;
 }
 
+/// @nodoc
 class GetFundingAddressesReply extends $pb.GeneratedMessage {
   factory GetFundingAddressesReply({
     $core.Iterable<AddressBalanceInfo>? addressBalanceInfo,
@@ -11871,6 +12047,7 @@ class GetFundingAddressesReply extends $pb.GeneratedMessage {
   $pb.PbList<AddressBalanceInfo> get addressBalanceInfo => $_getList(0);
 }
 
+/// @nodoc
 class SetWalletPasswordRequest extends $pb.GeneratedMessage {
   factory SetWalletPasswordRequest({
     $core.String? password,
@@ -11944,6 +12121,7 @@ class SetWalletPasswordRequest extends $pb.GeneratedMessage {
   void clearNewPassword() => $_clearField(2);
 }
 
+/// @nodoc
 class SetWalletPasswordReply extends $pb.GeneratedMessage {
   factory SetWalletPasswordReply() => SetWalletPasswordReply._();
 
@@ -11988,6 +12166,7 @@ class SetWalletPasswordReply extends $pb.GeneratedMessage {
   static SetWalletPasswordReply? _defaultInstance;
 }
 
+/// @nodoc
 class RemoveWalletPasswordRequest extends $pb.GeneratedMessage {
   factory RemoveWalletPasswordRequest({
     $core.String? password,
@@ -12052,6 +12231,7 @@ class RemoveWalletPasswordRequest extends $pb.GeneratedMessage {
   void clearPassword() => $_clearField(1);
 }
 
+/// @nodoc
 class RemoveWalletPasswordReply extends $pb.GeneratedMessage {
   factory RemoveWalletPasswordReply() => RemoveWalletPasswordReply._();
 
@@ -12098,6 +12278,7 @@ class RemoveWalletPasswordReply extends $pb.GeneratedMessage {
   static RemoveWalletPasswordReply? _defaultInstance;
 }
 
+/// @nodoc
 class LockWalletRequest extends $pb.GeneratedMessage {
   factory LockWalletRequest() => LockWalletRequest._();
 
@@ -12140,6 +12321,7 @@ class LockWalletRequest extends $pb.GeneratedMessage {
   static LockWalletRequest? _defaultInstance;
 }
 
+/// @nodoc
 class LockWalletReply extends $pb.GeneratedMessage {
   factory LockWalletReply() => LockWalletReply._();
 
@@ -12182,6 +12364,7 @@ class LockWalletReply extends $pb.GeneratedMessage {
   static LockWalletReply? _defaultInstance;
 }
 
+/// @nodoc
 class UnlockWalletRequest extends $pb.GeneratedMessage {
   factory UnlockWalletRequest({
     $core.String? password,
@@ -12254,6 +12437,7 @@ class UnlockWalletRequest extends $pb.GeneratedMessage {
   void clearTimeout() => $_clearField(2);
 }
 
+/// @nodoc
 class UnlockWalletReply extends $pb.GeneratedMessage {
   factory UnlockWalletReply() => UnlockWalletReply._();
 
@@ -12296,6 +12480,7 @@ class UnlockWalletReply extends $pb.GeneratedMessage {
   static UnlockWalletReply? _defaultInstance;
 }
 
+/// @nodoc
 class BalancesInfo extends $pb.GeneratedMessage {
   factory BalancesInfo({
     BtcBalanceInfo? btc,
@@ -12375,6 +12560,7 @@ class BalancesInfo extends $pb.GeneratedMessage {
   XmrBalanceInfo ensureXmr() => $_ensure(1);
 }
 
+/// @nodoc
 class BtcBalanceInfo extends $pb.GeneratedMessage {
   factory BtcBalanceInfo({
     $fixnum.Int64? availableBalance,
@@ -12478,6 +12664,7 @@ class BtcBalanceInfo extends $pb.GeneratedMessage {
   void clearLockedBalance() => $_clearField(4);
 }
 
+/// @nodoc
 class XmrBalanceInfo extends $pb.GeneratedMessage {
   factory XmrBalanceInfo({
     $fixnum.Int64? balance,
@@ -12595,6 +12782,7 @@ class XmrBalanceInfo extends $pb.GeneratedMessage {
   void clearReservedTradeBalance() => $_clearField(5);
 }
 
+/// @nodoc
 class AddressBalanceInfo extends $pb.GeneratedMessage {
   factory AddressBalanceInfo({
     $core.String? address,
@@ -12689,6 +12877,7 @@ class AddressBalanceInfo extends $pb.GeneratedMessage {
   void clearIsAddressUnused() => $_clearField(4);
 }
 
+/// @nodoc
 class GetWalletHeightRequest extends $pb.GeneratedMessage {
   factory GetWalletHeightRequest() => GetWalletHeightRequest._();
 
@@ -12733,6 +12922,7 @@ class GetWalletHeightRequest extends $pb.GeneratedMessage {
   static GetWalletHeightRequest? _defaultInstance;
 }
 
+/// @nodoc
 class GetWalletHeightReply extends $pb.GeneratedMessage {
   factory GetWalletHeightReply({
     $fixnum.Int64? height,

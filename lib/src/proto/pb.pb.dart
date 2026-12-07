@@ -21,6 +21,7 @@ export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
 
 export 'pb.pbenum.dart';
 
+/// @nodoc
 enum NetworkEnvelope_Message {
   preliminaryGetDataRequest,
   getDataResponse,
@@ -65,6 +66,7 @@ enum NetworkEnvelope_Message {
 }
 
 /// Those are messages sent over wire
+/// @nodoc
 class NetworkEnvelope extends $pb.GeneratedMessage {
   factory NetworkEnvelope({
     $core.String? messageVersion,
@@ -947,6 +949,7 @@ class NetworkEnvelope extends $pb.GeneratedMessage {
   CancelTradeMessage ensureCancelTradeMessage() => $_ensure(39);
 }
 
+/// @nodoc
 class BundleOfEnvelopes extends $pb.GeneratedMessage {
   factory BundleOfEnvelopes({
     $core.Iterable<NetworkEnvelope>? envelopes,
@@ -1000,6 +1003,7 @@ class BundleOfEnvelopes extends $pb.GeneratedMessage {
   $pb.PbList<NetworkEnvelope> get envelopes => $_getList(0);
 }
 
+/// @nodoc
 class PreliminaryGetDataRequest extends $pb.GeneratedMessage {
   factory PreliminaryGetDataRequest({
     $core.Iterable<$core.List<$core.int>>? excludedKeys,
@@ -1089,6 +1093,7 @@ class PreliminaryGetDataRequest extends $pb.GeneratedMessage {
   void clearNonce() => $_clearField(21);
 }
 
+/// @nodoc
 class GetDataResponse extends $pb.GeneratedMessage {
   factory GetDataResponse({
     $core.int? requestNonce,
@@ -1198,6 +1203,7 @@ class GetDataResponse extends $pb.GeneratedMessage {
   void clearWasTruncated() => $_clearField(6);
 }
 
+/// @nodoc
 class GetUpdatedDataRequest extends $pb.GeneratedMessage {
   factory GetUpdatedDataRequest({
     NodeAddress? senderNodeAddress,
@@ -1292,6 +1298,7 @@ class GetUpdatedDataRequest extends $pb.GeneratedMessage {
   void clearVersion() => $_clearField(4);
 }
 
+/// @nodoc
 class FileTransferPart extends $pb.GeneratedMessage {
   factory FileTransferPart({
     NodeAddress? senderNodeAddress,
@@ -1415,6 +1422,7 @@ class FileTransferPart extends $pb.GeneratedMessage {
   void clearMessageData() => $_clearField(6);
 }
 
+/// @nodoc
 class GetPeersRequest extends $pb.GeneratedMessage {
   factory GetPeersRequest({
     NodeAddress? senderNodeAddress,
@@ -1503,6 +1511,7 @@ class GetPeersRequest extends $pb.GeneratedMessage {
   $pb.PbList<Peer> get reportedPeers => $_getList(3);
 }
 
+/// @nodoc
 class GetPeersResponse extends $pb.GeneratedMessage {
   factory GetPeersResponse({
     $core.int? requestNonce,
@@ -1576,6 +1585,7 @@ class GetPeersResponse extends $pb.GeneratedMessage {
   $pb.PbList<$core.int> get supportedCapabilities => $_getList(2);
 }
 
+/// @nodoc
 class Ping extends $pb.GeneratedMessage {
   factory Ping({
     $core.int? nonce,
@@ -1644,6 +1654,7 @@ class Ping extends $pb.GeneratedMessage {
   void clearLastRoundTripTime() => $_clearField(2);
 }
 
+/// @nodoc
 class Pong extends $pb.GeneratedMessage {
   factory Pong({
     $core.int? requestNonce,
@@ -1700,6 +1711,7 @@ class Pong extends $pb.GeneratedMessage {
   void clearRequestNonce() => $_clearField(1);
 }
 
+/// @nodoc
 class GetInventoryRequest extends $pb.GeneratedMessage {
   factory GetInventoryRequest({
     $core.String? version,
@@ -1759,6 +1771,7 @@ class GetInventoryRequest extends $pb.GeneratedMessage {
   void clearVersion() => $_clearField(1);
 }
 
+/// @nodoc
 class GetInventoryResponse extends $pb.GeneratedMessage {
   factory GetInventoryResponse({
     $core.Iterable<$core.MapEntry<$core.String, $core.String>>? inventory,
@@ -1816,6 +1829,7 @@ class GetInventoryResponse extends $pb.GeneratedMessage {
   $pb.PbMap<$core.String, $core.String> get inventory => $_getMap(0);
 }
 
+/// @nodoc
 class SignOfferRequest extends $pb.GeneratedMessage {
   factory SignOfferRequest({
     $core.String? offerId,
@@ -2010,6 +2024,7 @@ class SignOfferRequest extends $pb.GeneratedMessage {
   void clearPayoutAddress() => $_clearField(12);
 }
 
+/// @nodoc
 class SignOfferResponse extends $pb.GeneratedMessage {
   factory SignOfferResponse({
     $core.String? offerId,
@@ -2096,6 +2111,7 @@ class SignOfferResponse extends $pb.GeneratedMessage {
   OfferPayload ensureSignedOfferPayload() => $_ensure(2);
 }
 
+/// @nodoc
 class OfferAvailabilityRequest extends $pb.GeneratedMessage {
   factory OfferAvailabilityRequest({
     $core.String? offerId,
@@ -2231,6 +2247,7 @@ class OfferAvailabilityRequest extends $pb.GeneratedMessage {
   InitTradeRequest ensureTradeRequest() => $_ensure(6);
 }
 
+/// @nodoc
 class OfferAvailabilityResponse extends $pb.GeneratedMessage {
   factory OfferAvailabilityResponse({
     $core.String? offerId,
@@ -2340,6 +2357,7 @@ class OfferAvailabilityResponse extends $pb.GeneratedMessage {
   void clearMakerSignature() => $_clearField(5);
 }
 
+/// @nodoc
 class RefreshOfferMessage extends $pb.GeneratedMessage {
   factory RefreshOfferMessage({
     $core.List<$core.int>? hashOfDataAndSeqNr,
@@ -2439,6 +2457,7 @@ class RefreshOfferMessage extends $pb.GeneratedMessage {
   void clearSequenceNumber() => $_clearField(4);
 }
 
+/// @nodoc
 class AddDataMessage extends $pb.GeneratedMessage {
   factory AddDataMessage({
     StorageEntryWrapper? entry,
@@ -2500,6 +2519,7 @@ class AddDataMessage extends $pb.GeneratedMessage {
   StorageEntryWrapper ensureEntry() => $_ensure(0);
 }
 
+/// @nodoc
 class RemoveDataMessage extends $pb.GeneratedMessage {
   factory RemoveDataMessage({
     ProtectedStorageEntry? protectedStorageEntry,
@@ -2564,6 +2584,7 @@ class RemoveDataMessage extends $pb.GeneratedMessage {
   ProtectedStorageEntry ensureProtectedStorageEntry() => $_ensure(0);
 }
 
+/// @nodoc
 class RemoveMailboxDataMessage extends $pb.GeneratedMessage {
   factory RemoveMailboxDataMessage({
     ProtectedMailboxStorageEntry? protectedStorageEntry,
@@ -2631,6 +2652,7 @@ class RemoveMailboxDataMessage extends $pb.GeneratedMessage {
   ProtectedMailboxStorageEntry ensureProtectedStorageEntry() => $_ensure(0);
 }
 
+/// @nodoc
 class AddPersistableNetworkPayloadMessage extends $pb.GeneratedMessage {
   factory AddPersistableNetworkPayloadMessage({
     PersistableNetworkPayload? payload,
@@ -2700,6 +2722,7 @@ class AddPersistableNetworkPayloadMessage extends $pb.GeneratedMessage {
   PersistableNetworkPayload ensurePayload() => $_ensure(0);
 }
 
+/// @nodoc
 class CloseConnectionMessage extends $pb.GeneratedMessage {
   factory CloseConnectionMessage({
     $core.String? reason,
@@ -2760,6 +2783,7 @@ class CloseConnectionMessage extends $pb.GeneratedMessage {
   void clearReason() => $_clearField(1);
 }
 
+/// @nodoc
 class AckMessage extends $pb.GeneratedMessage {
   factory AckMessage({
     $core.String? uid,
@@ -2917,6 +2941,7 @@ class AckMessage extends $pb.GeneratedMessage {
   void clearUpdatedMultisigHex() => $_clearField(9);
 }
 
+/// @nodoc
 class PrefixedSealedAndSignedMessage extends $pb.GeneratedMessage {
   factory PrefixedSealedAndSignedMessage({
     NodeAddress? nodeAddress,
@@ -3024,6 +3049,7 @@ class PrefixedSealedAndSignedMessage extends $pb.GeneratedMessage {
   void clearUid() => $_clearField(4);
 }
 
+/// @nodoc
 class InitTradeRequest extends $pb.GeneratedMessage {
   factory InitTradeRequest({
     TradeProtocolVersion? tradeProtocolVersion,
@@ -3360,6 +3386,7 @@ class InitTradeRequest extends $pb.GeneratedMessage {
   void clearAccountAgeWitnessHash() => $_clearField(22);
 }
 
+/// @nodoc
 class InitMultisigRequest extends $pb.GeneratedMessage {
   factory InitMultisigRequest({
     $core.String? tradeId,
@@ -3505,6 +3532,7 @@ class InitMultisigRequest extends $pb.GeneratedMessage {
   void clearTradePrice() => $_clearField(8);
 }
 
+/// @nodoc
 class SignContractRequest extends $pb.GeneratedMessage {
   factory SignContractRequest({
     $core.String? tradeId,
@@ -3658,6 +3686,7 @@ class SignContractRequest extends $pb.GeneratedMessage {
   void clearAccountAgeWitnessSignatureOfDepositHash() => $_clearField(8);
 }
 
+/// @nodoc
 class SignContractResponse extends $pb.GeneratedMessage {
   factory SignContractResponse({
     $core.String? tradeId,
@@ -3783,6 +3812,7 @@ class SignContractResponse extends $pb.GeneratedMessage {
   void clearEncryptedPaymentAccountPayload() => $_clearField(6);
 }
 
+/// @nodoc
 class DepositRequest extends $pb.GeneratedMessage {
   factory DepositRequest({
     $core.String? tradeId,
@@ -3915,6 +3945,7 @@ class DepositRequest extends $pb.GeneratedMessage {
   void clearPaymentAccountKey() => $_clearField(7);
 }
 
+/// @nodoc
 class DepositResponse extends $pb.GeneratedMessage {
   factory DepositResponse({
     $core.String? tradeId,
@@ -4037,6 +4068,7 @@ class DepositResponse extends $pb.GeneratedMessage {
   void clearSellerSecurityDeposit() => $_clearField(6);
 }
 
+/// @nodoc
 class DepositsConfirmedMessage extends $pb.GeneratedMessage {
   factory DepositsConfirmedMessage({
     $core.String? tradeId,
@@ -4173,6 +4205,7 @@ class DepositsConfirmedMessage extends $pb.GeneratedMessage {
   void clearUpdatedMultisigHex() => $_clearField(6);
 }
 
+/// @nodoc
 class PaymentSentMessage extends $pb.GeneratedMessage {
   factory PaymentSentMessage({
     $core.String? tradeId,
@@ -4352,6 +4385,7 @@ class PaymentSentMessage extends $pb.GeneratedMessage {
   void clearBuyerSignature() => $_clearField(10);
 }
 
+/// @nodoc
 class PaymentReceivedMessage extends $pb.GeneratedMessage {
   factory PaymentReceivedMessage({
     $core.String? tradeId,
@@ -4571,6 +4605,7 @@ class PaymentReceivedMessage extends $pb.GeneratedMessage {
   $pb.PbList<SignedWitness> get signerChain => $_getList(12);
 }
 
+/// @nodoc
 class CancelTradeMessage extends $pb.GeneratedMessage {
   factory CancelTradeMessage({
     $core.String? tradeId,
@@ -4693,6 +4728,7 @@ class CancelTradeMessage extends $pb.GeneratedMessage {
   void clearUpdatedMultisigHex() => $_clearField(6);
 }
 
+/// @nodoc
 class MediatedPayoutTxPublishedMessage extends $pb.GeneratedMessage {
   factory MediatedPayoutTxPublishedMessage({
     $core.String? tradeId,
@@ -4798,6 +4834,7 @@ class MediatedPayoutTxPublishedMessage extends $pb.GeneratedMessage {
   void clearUid() => $_clearField(4);
 }
 
+/// @nodoc
 class MediatedPayoutTxSignatureMessage extends $pb.GeneratedMessage {
   factory MediatedPayoutTxSignatureMessage({
     $core.String? uid,
@@ -4903,6 +4940,7 @@ class MediatedPayoutTxSignatureMessage extends $pb.GeneratedMessage {
   NodeAddress ensureSenderNodeAddress() => $_ensure(3);
 }
 
+/// @nodoc
 class ChatMessage extends $pb.GeneratedMessage {
   factory ChatMessage({
     $fixnum.Int64? date,
@@ -5140,6 +5178,7 @@ class ChatMessage extends $pb.GeneratedMessage {
   void clearWasDisplayed() => $_clearField(16);
 }
 
+/// @nodoc
 class DisputeOpenedMessage extends $pb.GeneratedMessage {
   factory DisputeOpenedMessage({
     Dispute? dispute,
@@ -5271,6 +5310,7 @@ class DisputeOpenedMessage extends $pb.GeneratedMessage {
   PaymentSentMessage ensurePaymentSentMessage() => $_ensure(5);
 }
 
+/// @nodoc
 class DisputeClosedMessage extends $pb.GeneratedMessage {
   factory DisputeClosedMessage({
     $core.String? uid,
@@ -5412,6 +5452,7 @@ class DisputeClosedMessage extends $pb.GeneratedMessage {
   void clearDeferPublishPayout() => $_clearField(7);
 }
 
+/// @nodoc
 class PrivateNotificationMessage extends $pb.GeneratedMessage {
   factory PrivateNotificationMessage({
     $core.String? uid,
@@ -5508,6 +5549,7 @@ class PrivateNotificationMessage extends $pb.GeneratedMessage {
   PrivateNotificationPayload ensurePrivateNotificationPayload() => $_ensure(2);
 }
 
+/// @nodoc
 class NodeAddress extends $pb.GeneratedMessage {
   factory NodeAddress({
     $core.String? hostName,
@@ -5578,6 +5620,7 @@ class NodeAddress extends $pb.GeneratedMessage {
   void clearPort() => $_clearField(2);
 }
 
+/// @nodoc
 class Peer extends $pb.GeneratedMessage {
   factory Peer({
     NodeAddress? nodeAddress,
@@ -5657,6 +5700,7 @@ class Peer extends $pb.GeneratedMessage {
   $pb.PbList<$core.int> get supportedCapabilities => $_getList(2);
 }
 
+/// @nodoc
 class PubKeyRing extends $pb.GeneratedMessage {
   factory PubKeyRing({
     $core.List<$core.int>? signaturePubKeyBytes,
@@ -5730,6 +5774,7 @@ class PubKeyRing extends $pb.GeneratedMessage {
   void clearEncryptionPubKeyBytes() => $_clearField(2);
 }
 
+/// @nodoc
 class SealedAndSigned extends $pb.GeneratedMessage {
   factory SealedAndSigned({
     $core.List<$core.int>? encryptedSecretKey,
@@ -5831,6 +5876,7 @@ class SealedAndSigned extends $pb.GeneratedMessage {
   void clearSigPublicKeyBytes() => $_clearField(4);
 }
 
+/// @nodoc
 enum StoragePayload_Message {
   alert,
   arbitrator,
@@ -5842,6 +5888,7 @@ enum StoragePayload_Message {
   notSet
 }
 
+/// @nodoc
 class StoragePayload extends $pb.GeneratedMessage {
   factory StoragePayload({
     Alert? alert,
@@ -6026,6 +6073,7 @@ class StoragePayload extends $pb.GeneratedMessage {
   RefundAgent ensureRefundAgent() => $_ensure(6);
 }
 
+/// @nodoc
 enum PersistableNetworkPayload_Message {
   accountAgeWitness,
   signedWitness,
@@ -6033,6 +6081,7 @@ enum PersistableNetworkPayload_Message {
   notSet
 }
 
+/// @nodoc
 class PersistableNetworkPayload extends $pb.GeneratedMessage {
   factory PersistableNetworkPayload({
     AccountAgeWitness? accountAgeWitness,
@@ -6146,6 +6195,7 @@ class PersistableNetworkPayload extends $pb.GeneratedMessage {
   TradeStatistics3 ensureTradeStatistics3() => $_ensure(2);
 }
 
+/// @nodoc
 class ProtectedStorageEntry extends $pb.GeneratedMessage {
   factory ProtectedStorageEntry({
     StoragePayload? storagePayload,
@@ -6259,12 +6309,14 @@ class ProtectedStorageEntry extends $pb.GeneratedMessage {
   void clearCreationTimeStamp() => $_clearField(5);
 }
 
+/// @nodoc
 enum StorageEntryWrapper_Message {
   protectedStorageEntry,
   protectedMailboxStorageEntry,
   notSet
 }
 
+/// @nodoc
 class StorageEntryWrapper extends $pb.GeneratedMessage {
   factory StorageEntryWrapper({
     ProtectedStorageEntry? protectedStorageEntry,
@@ -6364,6 +6416,7 @@ class StorageEntryWrapper extends $pb.GeneratedMessage {
       $_ensure(1);
 }
 
+/// @nodoc
 class ProtectedMailboxStorageEntry extends $pb.GeneratedMessage {
   factory ProtectedMailboxStorageEntry({
     ProtectedStorageEntry? entry,
@@ -6445,6 +6498,7 @@ class ProtectedMailboxStorageEntry extends $pb.GeneratedMessage {
   void clearReceiversPubKeyBytes() => $_clearField(2);
 }
 
+/// @nodoc
 class DataAndSeqNrPair extends $pb.GeneratedMessage {
   factory DataAndSeqNrPair({
     StoragePayload? payload,
@@ -6518,6 +6572,7 @@ class DataAndSeqNrPair extends $pb.GeneratedMessage {
   void clearSequenceNumber() => $_clearField(2);
 }
 
+/// @nodoc
 class MailboxMessageList extends $pb.GeneratedMessage {
   factory MailboxMessageList({
     $core.Iterable<MailboxItem>? mailboxItem,
@@ -6571,6 +6626,7 @@ class MailboxMessageList extends $pb.GeneratedMessage {
   $pb.PbList<MailboxItem> get mailboxItem => $_getList(0);
 }
 
+/// @nodoc
 class RemovedPayloadsMap extends $pb.GeneratedMessage {
   factory RemovedPayloadsMap({
     $core.Iterable<$core.MapEntry<$core.String, $fixnum.Int64>>? dateByHashes,
@@ -6627,6 +6683,7 @@ class RemovedPayloadsMap extends $pb.GeneratedMessage {
   $pb.PbMap<$core.String, $fixnum.Int64> get dateByHashes => $_getMap(0);
 }
 
+/// @nodoc
 class IgnoredMailboxMap extends $pb.GeneratedMessage {
   factory IgnoredMailboxMap({
     $core.Iterable<$core.MapEntry<$core.String, $fixnum.Int64>>? data,
@@ -6683,6 +6740,7 @@ class IgnoredMailboxMap extends $pb.GeneratedMessage {
   $pb.PbMap<$core.String, $fixnum.Int64> get data => $_getMap(0);
 }
 
+/// @nodoc
 class MailboxItem extends $pb.GeneratedMessage {
   factory MailboxItem({
     ProtectedMailboxStorageEntry? protectedMailboxStorageEntry,
@@ -6766,6 +6824,7 @@ class MailboxItem extends $pb.GeneratedMessage {
   DecryptedMessageWithPubKey ensureDecryptedMessageWithPubKey() => $_ensure(1);
 }
 
+/// @nodoc
 class DecryptedMessageWithPubKey extends $pb.GeneratedMessage {
   factory DecryptedMessageWithPubKey({
     NetworkEnvelope? networkEnvelope,
@@ -6846,6 +6905,7 @@ class DecryptedMessageWithPubKey extends $pb.GeneratedMessage {
   void clearSignaturePubKeyBytes() => $_clearField(2);
 }
 
+/// @nodoc
 class PrivateNotificationPayload extends $pb.GeneratedMessage {
   factory PrivateNotificationPayload({
     $core.String? message,
@@ -6934,6 +6994,7 @@ class PrivateNotificationPayload extends $pb.GeneratedMessage {
   void clearSigPublicKeyBytes() => $_clearField(3);
 }
 
+/// @nodoc
 class PaymentAccountFilter extends $pb.GeneratedMessage {
   factory PaymentAccountFilter({
     $core.String? paymentMethodId,
@@ -7017,6 +7078,7 @@ class PaymentAccountFilter extends $pb.GeneratedMessage {
   void clearValue() => $_clearField(3);
 }
 
+/// @nodoc
 class Alert extends $pb.GeneratedMessage {
   factory Alert({
     $core.String? message,
@@ -7144,6 +7206,7 @@ class Alert extends $pb.GeneratedMessage {
   void clearIsPreReleaseInfo() => $_clearField(7);
 }
 
+/// @nodoc
 class Arbitrator extends $pb.GeneratedMessage {
   factory Arbitrator({
     NodeAddress? nodeAddress,
@@ -7297,6 +7360,7 @@ class Arbitrator extends $pb.GeneratedMessage {
   $pb.PbMap<$core.String, $core.String> get extraData => $_getMap(8);
 }
 
+/// @nodoc
 class Mediator extends $pb.GeneratedMessage {
   factory Mediator({
     NodeAddress? nodeAddress,
@@ -7450,6 +7514,7 @@ class Mediator extends $pb.GeneratedMessage {
   $pb.PbMap<$core.String, $core.String> get extraData => $_getMap(8);
 }
 
+/// @nodoc
 class RefundAgent extends $pb.GeneratedMessage {
   factory RefundAgent({
     NodeAddress? nodeAddress,
@@ -7605,6 +7670,7 @@ class RefundAgent extends $pb.GeneratedMessage {
   $pb.PbMap<$core.String, $core.String> get extraData => $_getMap(8);
 }
 
+/// @nodoc
 class Filter extends $pb.GeneratedMessage {
   factory Filter({
     $core.Iterable<$core.String>? nodeAddressesBannedFromTrading,
@@ -7882,6 +7948,7 @@ class Filter extends $pb.GeneratedMessage {
   void clearDisableMempoolValidation() => $_clearField(26);
 }
 
+/// @nodoc
 class TradeStatistics3 extends $pb.GeneratedMessage {
   factory TradeStatistics3({
     $core.String? currency,
@@ -8047,6 +8114,7 @@ class TradeStatistics3 extends $pb.GeneratedMessage {
   $pb.PbMap<$core.String, $core.String> get extraData => $_getMap(9);
 }
 
+/// @nodoc
 class MailboxStoragePayload extends $pb.GeneratedMessage {
   factory MailboxStoragePayload({
     PrefixedSealedAndSignedMessage? prefixedSealedAndSignedMessage,
@@ -8156,6 +8224,7 @@ class MailboxStoragePayload extends $pb.GeneratedMessage {
   $pb.PbMap<$core.String, $core.String> get extraData => $_getMap(3);
 }
 
+/// @nodoc
 class OfferPayload extends $pb.GeneratedMessage {
   factory OfferPayload({
     $core.String? id,
@@ -8672,6 +8741,7 @@ class OfferPayload extends $pb.GeneratedMessage {
   void clearExtraInfo() => $_clearField(39);
 }
 
+/// @nodoc
 class AccountAgeWitness extends $pb.GeneratedMessage {
   factory AccountAgeWitness({
     $core.List<$core.int>? hash,
@@ -8743,6 +8813,7 @@ class AccountAgeWitness extends $pb.GeneratedMessage {
   void clearDate() => $_clearField(2);
 }
 
+/// @nodoc
 class SignedWitness extends $pb.GeneratedMessage {
   factory SignedWitness({
     SignedWitness_VerificationMethod? verificationMethod,
@@ -8884,6 +8955,7 @@ class SignedWitness extends $pb.GeneratedMessage {
   void clearTradeAmount() => $_clearField(7);
 }
 
+/// @nodoc
 class Dispute extends $pb.GeneratedMessage {
   factory Dispute({
     $core.String? tradeId,
@@ -9334,6 +9406,7 @@ class Dispute extends $pb.GeneratedMessage {
   $pb.PbMap<$core.String, $core.String> get extraData => $_getMap(30);
 }
 
+/// @nodoc
 class Attachment extends $pb.GeneratedMessage {
   factory Attachment({
     $core.String? fileName,
@@ -9403,6 +9476,7 @@ class Attachment extends $pb.GeneratedMessage {
   void clearBytes() => $_clearField(2);
 }
 
+/// @nodoc
 class DisputeResult extends $pb.GeneratedMessage {
   factory DisputeResult({
     $core.String? tradeId,
@@ -9655,6 +9729,7 @@ class DisputeResult extends $pb.GeneratedMessage {
   void clearIsLoserPublisher() => $_clearField(16);
 }
 
+/// @nodoc
 class Contract extends $pb.GeneratedMessage {
   factory Contract({
     OfferPayload? offerPayload,
@@ -9963,6 +10038,7 @@ class Contract extends $pb.GeneratedMessage {
   void clearTakerDepositTxHash() => $_clearField(19);
 }
 
+/// @nodoc
 class RawTransactionInput extends $pb.GeneratedMessage {
   factory RawTransactionInput({
     $fixnum.Int64? index,
@@ -10047,6 +10123,7 @@ class RawTransactionInput extends $pb.GeneratedMessage {
   void clearValue() => $_clearField(3);
 }
 
+/// @nodoc
 enum PaymentAccountPayload_Message {
   aliPayAccountPayload,
   chaseQuickPayAccountPayload,
@@ -10101,6 +10178,7 @@ enum PaymentAccountPayload_Message {
   notSet
 }
 
+/// @nodoc
 class PaymentAccountPayload extends $pb.GeneratedMessage {
   factory PaymentAccountPayload({
     $core.String? id,
@@ -11296,6 +11374,7 @@ class PaymentAccountPayload extends $pb.GeneratedMessage {
   PayPayAccountPayload ensurePaypayAccountPayload() => $_ensure(53);
 }
 
+/// @nodoc
 class AliPayAccountPayload extends $pb.GeneratedMessage {
   factory AliPayAccountPayload({
     $core.String? accountNr,
@@ -11355,6 +11434,7 @@ class AliPayAccountPayload extends $pb.GeneratedMessage {
   void clearAccountNr() => $_clearField(1);
 }
 
+/// @nodoc
 class WeChatPayAccountPayload extends $pb.GeneratedMessage {
   factory WeChatPayAccountPayload({
     $core.String? accountNr,
@@ -11415,6 +11495,7 @@ class WeChatPayAccountPayload extends $pb.GeneratedMessage {
   void clearAccountNr() => $_clearField(1);
 }
 
+/// @nodoc
 class ChaseQuickPayAccountPayload extends $pb.GeneratedMessage {
   factory ChaseQuickPayAccountPayload({
     $core.String? email,
@@ -11491,6 +11572,7 @@ class ChaseQuickPayAccountPayload extends $pb.GeneratedMessage {
   void clearHolderName() => $_clearField(2);
 }
 
+/// @nodoc
 class ZelleAccountPayload extends $pb.GeneratedMessage {
   factory ZelleAccountPayload({
     $core.String? holderName,
@@ -11562,6 +11644,7 @@ class ZelleAccountPayload extends $pb.GeneratedMessage {
   void clearEmailOrMobileNr() => $_clearField(2);
 }
 
+/// @nodoc
 enum CountryBasedPaymentAccountPayload_Message {
   bankAccountPayload,
   cashDepositAccountPayload,
@@ -11595,6 +11678,7 @@ enum CountryBasedPaymentAccountPayload_Message {
   notSet
 }
 
+/// @nodoc
 class CountryBasedPaymentAccountPayload extends $pb.GeneratedMessage {
   factory CountryBasedPaymentAccountPayload({
     $core.String? countryCode,
@@ -12276,6 +12360,7 @@ class CountryBasedPaymentAccountPayload extends $pb.GeneratedMessage {
   KaspiAccountPayload ensureKaspiAccountPayload() => $_ensure(30);
 }
 
+/// @nodoc
 enum BankAccountPayload_Message {
   nationalBankAccountPayload,
   sameBankAccontPayload,
@@ -12285,6 +12370,7 @@ enum BankAccountPayload_Message {
   notSet
 }
 
+/// @nodoc
 class BankAccountPayload extends $pb.GeneratedMessage {
   factory BankAccountPayload({
     $core.String? holderName,
@@ -12562,6 +12648,7 @@ class BankAccountPayload extends $pb.GeneratedMessage {
       ensureDomesticWireTransferAccountPayload() => $_ensure(13);
 }
 
+/// @nodoc
 class AchTransferAccountPayload extends $pb.GeneratedMessage {
   factory AchTransferAccountPayload({
     $core.String? holderAddress,
@@ -12624,6 +12711,7 @@ class AchTransferAccountPayload extends $pb.GeneratedMessage {
   void clearHolderAddress() => $_clearField(1);
 }
 
+/// @nodoc
 class DomesticWireTransferAccountPayload extends $pb.GeneratedMessage {
   factory DomesticWireTransferAccountPayload({
     $core.String? holderAddress,
@@ -12689,6 +12777,7 @@ class DomesticWireTransferAccountPayload extends $pb.GeneratedMessage {
   void clearHolderAddress() => $_clearField(1);
 }
 
+/// @nodoc
 class NationalBankAccountPayload extends $pb.GeneratedMessage {
   factory NationalBankAccountPayload() => NationalBankAccountPayload._();
 
@@ -12736,6 +12825,7 @@ class NationalBankAccountPayload extends $pb.GeneratedMessage {
   static NationalBankAccountPayload? _defaultInstance;
 }
 
+/// @nodoc
 class SameBankAccountPayload extends $pb.GeneratedMessage {
   factory SameBankAccountPayload() => SameBankAccountPayload._();
 
@@ -12780,6 +12870,7 @@ class SameBankAccountPayload extends $pb.GeneratedMessage {
   static SameBankAccountPayload? _defaultInstance;
 }
 
+/// @nodoc
 class JapanBankAccountPayload extends $pb.GeneratedMessage {
   factory JapanBankAccountPayload({
     $core.String? bankName,
@@ -12912,6 +13003,7 @@ class JapanBankAccountPayload extends $pb.GeneratedMessage {
   void clearBankAccountNumber() => $_clearField(7);
 }
 
+/// @nodoc
 class AustraliaPayidPayload extends $pb.GeneratedMessage {
   factory AustraliaPayidPayload({
     $core.String? bankAccountName,
@@ -12996,6 +13088,7 @@ class AustraliaPayidPayload extends $pb.GeneratedMessage {
   void clearExtraInfo() => $_clearField(3);
 }
 
+/// @nodoc
 class SpecificBanksAccountPayload extends $pb.GeneratedMessage {
   factory SpecificBanksAccountPayload({
     $core.Iterable<$core.String>? acceptedBanks,
@@ -13054,6 +13147,7 @@ class SpecificBanksAccountPayload extends $pb.GeneratedMessage {
   $pb.PbList<$core.String> get acceptedBanks => $_getList(0);
 }
 
+/// @nodoc
 class CashDepositAccountPayload extends $pb.GeneratedMessage {
   factory CashDepositAccountPayload({
     $core.String? holderName,
@@ -13224,6 +13318,7 @@ class CashDepositAccountPayload extends $pb.GeneratedMessage {
   void clearNationalAccountId() => $_clearField(10);
 }
 
+/// @nodoc
 class MoneyGramAccountPayload extends $pb.GeneratedMessage {
   factory MoneyGramAccountPayload({
     $core.String? holderName,
@@ -13320,6 +13415,7 @@ class MoneyGramAccountPayload extends $pb.GeneratedMessage {
   void clearEmail() => $_clearField(4);
 }
 
+/// @nodoc
 class HalCashAccountPayload extends $pb.GeneratedMessage {
   factory HalCashAccountPayload({
     $core.String? mobileNr,
@@ -13380,6 +13476,7 @@ class HalCashAccountPayload extends $pb.GeneratedMessage {
   void clearMobileNr() => $_clearField(1);
 }
 
+/// @nodoc
 class WesternUnionAccountPayload extends $pb.GeneratedMessage {
   factory WesternUnionAccountPayload({
     $core.String? holderName,
@@ -13479,6 +13576,7 @@ class WesternUnionAccountPayload extends $pb.GeneratedMessage {
   void clearEmail() => $_clearField(4);
 }
 
+/// @nodoc
 class AmazonGiftCardAccountPayload extends $pb.GeneratedMessage {
   factory AmazonGiftCardAccountPayload({
     $core.String? emailOrMobileNr,
@@ -13555,6 +13653,7 @@ class AmazonGiftCardAccountPayload extends $pb.GeneratedMessage {
   void clearCountryCode() => $_clearField(2);
 }
 
+/// @nodoc
 class SepaAccountPayload extends $pb.GeneratedMessage {
   factory SepaAccountPayload({
     $core.String? holderName,
@@ -13653,6 +13752,7 @@ class SepaAccountPayload extends $pb.GeneratedMessage {
   void clearEmail() => $_clearField(4);
 }
 
+/// @nodoc
 class SepaInstantAccountPayload extends $pb.GeneratedMessage {
   factory SepaInstantAccountPayload({
     $core.String? holderName,
@@ -13739,6 +13839,7 @@ class SepaInstantAccountPayload extends $pb.GeneratedMessage {
   void clearBic() => $_clearField(3);
 }
 
+/// @nodoc
 class CryptoCurrencyAccountPayload extends $pb.GeneratedMessage {
   factory CryptoCurrencyAccountPayload({
     $core.String? address,
@@ -13803,6 +13904,7 @@ class CryptoCurrencyAccountPayload extends $pb.GeneratedMessage {
   void clearAddress() => $_clearField(1);
 }
 
+/// @nodoc
 class InstantCryptoCurrencyAccountPayload extends $pb.GeneratedMessage {
   factory InstantCryptoCurrencyAccountPayload({
     $core.String? address,
@@ -13869,6 +13971,7 @@ class InstantCryptoCurrencyAccountPayload extends $pb.GeneratedMessage {
   void clearAddress() => $_clearField(1);
 }
 
+/// @nodoc
 class FasterPaymentsAccountPayload extends $pb.GeneratedMessage {
   factory FasterPaymentsAccountPayload({
     $core.String? holderName,
@@ -13957,6 +14060,7 @@ class FasterPaymentsAccountPayload extends $pb.GeneratedMessage {
   void clearAccountNr() => $_clearField(3);
 }
 
+/// @nodoc
 class InteracETransferAccountPayload extends $pb.GeneratedMessage {
   factory InteracETransferAccountPayload({
     $core.String? emailOrMobileNr,
@@ -14058,6 +14162,7 @@ class InteracETransferAccountPayload extends $pb.GeneratedMessage {
 }
 
 /// Deprecated, not used anymore
+/// @nodoc
 class OKPayAccountPayload extends $pb.GeneratedMessage {
   factory OKPayAccountPayload({
     $core.String? accountNr,
@@ -14117,6 +14222,7 @@ class OKPayAccountPayload extends $pb.GeneratedMessage {
   void clearAccountNr() => $_clearField(1);
 }
 
+/// @nodoc
 class UpholdAccountPayload extends $pb.GeneratedMessage {
   factory UpholdAccountPayload({
     $core.String? accountId,
@@ -14188,6 +14294,7 @@ class UpholdAccountPayload extends $pb.GeneratedMessage {
   void clearAccountOwner() => $_clearField(2);
 }
 
+/// @nodoc
 class CashAppAccountPayload extends $pb.GeneratedMessage {
   factory CashAppAccountPayload({
     $core.String? emailOrMobileNrOrCashtag,
@@ -14261,6 +14368,7 @@ class CashAppAccountPayload extends $pb.GeneratedMessage {
   void clearExtraInfo() => $_clearField(2);
 }
 
+/// @nodoc
 class MoneyBeamAccountPayload extends $pb.GeneratedMessage {
   factory MoneyBeamAccountPayload({
     $core.String? accountId,
@@ -14333,6 +14441,7 @@ class MoneyBeamAccountPayload extends $pb.GeneratedMessage {
   void clearHolderName() => $_clearField(2);
 }
 
+/// @nodoc
 class VenmoAccountPayload extends $pb.GeneratedMessage {
   factory VenmoAccountPayload({
     $core.String? emailOrMobileNrOrUsername,
@@ -14393,6 +14502,7 @@ class VenmoAccountPayload extends $pb.GeneratedMessage {
   void clearEmailOrMobileNrOrUsername() => $_clearField(1);
 }
 
+/// @nodoc
 class PayPalAccountPayload extends $pb.GeneratedMessage {
   factory PayPalAccountPayload({
     $core.String? emailOrMobileNrOrUsername,
@@ -14465,6 +14575,7 @@ class PayPalAccountPayload extends $pb.GeneratedMessage {
   void clearExtraInfo() => $_clearField(2);
 }
 
+/// @nodoc
 class PopmoneyAccountPayload extends $pb.GeneratedMessage {
   factory PopmoneyAccountPayload({
     $core.String? accountId,
@@ -14537,6 +14648,7 @@ class PopmoneyAccountPayload extends $pb.GeneratedMessage {
   void clearHolderName() => $_clearField(2);
 }
 
+/// @nodoc
 class RevolutAccountPayload extends $pb.GeneratedMessage {
   factory RevolutAccountPayload({
     $core.String? username,
@@ -14597,6 +14709,7 @@ class RevolutAccountPayload extends $pb.GeneratedMessage {
   void clearUsername() => $_clearField(1);
 }
 
+/// @nodoc
 class PerfectMoneyAccountPayload extends $pb.GeneratedMessage {
   factory PerfectMoneyAccountPayload({
     $core.String? accountNr,
@@ -14660,6 +14773,7 @@ class PerfectMoneyAccountPayload extends $pb.GeneratedMessage {
   void clearAccountNr() => $_clearField(1);
 }
 
+/// @nodoc
 class SwishAccountPayload extends $pb.GeneratedMessage {
   factory SwishAccountPayload({
     $core.String? mobileNr,
@@ -14731,6 +14845,7 @@ class SwishAccountPayload extends $pb.GeneratedMessage {
   void clearHolderName() => $_clearField(2);
 }
 
+/// @nodoc
 class USPostalMoneyOrderAccountPayload extends $pb.GeneratedMessage {
   factory USPostalMoneyOrderAccountPayload({
     $core.String? postalAddress,
@@ -14808,6 +14923,7 @@ class USPostalMoneyOrderAccountPayload extends $pb.GeneratedMessage {
   void clearHolderName() => $_clearField(2);
 }
 
+/// @nodoc
 class F2FAccountPayload extends $pb.GeneratedMessage {
   factory F2FAccountPayload({
     $core.String? contact,
@@ -14890,6 +15006,7 @@ class F2FAccountPayload extends $pb.GeneratedMessage {
   void clearExtraInfo() => $_clearField(3);
 }
 
+/// @nodoc
 enum IfscBasedAccountPayload_Message {
   neftAccountPayload,
   rtgsAccountPayload,
@@ -14897,6 +15014,7 @@ enum IfscBasedAccountPayload_Message {
   notSet
 }
 
+/// @nodoc
 class IfscBasedAccountPayload extends $pb.GeneratedMessage {
   factory IfscBasedAccountPayload({
     $core.String? holderName,
@@ -15047,6 +15165,7 @@ class IfscBasedAccountPayload extends $pb.GeneratedMessage {
   ImpsAccountPayload ensureImpsAccountPayload() => $_ensure(5);
 }
 
+/// @nodoc
 class NeftAccountPayload extends $pb.GeneratedMessage {
   factory NeftAccountPayload() => NeftAccountPayload._();
 
@@ -15089,6 +15208,7 @@ class NeftAccountPayload extends $pb.GeneratedMessage {
   static NeftAccountPayload? _defaultInstance;
 }
 
+/// @nodoc
 class RtgsAccountPayload extends $pb.GeneratedMessage {
   factory RtgsAccountPayload() => RtgsAccountPayload._();
 
@@ -15131,6 +15251,7 @@ class RtgsAccountPayload extends $pb.GeneratedMessage {
   static RtgsAccountPayload? _defaultInstance;
 }
 
+/// @nodoc
 class ImpsAccountPayload extends $pb.GeneratedMessage {
   factory ImpsAccountPayload() => ImpsAccountPayload._();
 
@@ -15173,6 +15294,7 @@ class ImpsAccountPayload extends $pb.GeneratedMessage {
   static ImpsAccountPayload? _defaultInstance;
 }
 
+/// @nodoc
 class UpiAccountPayload extends $pb.GeneratedMessage {
   factory UpiAccountPayload({
     $core.String? virtualPaymentAddress,
@@ -15232,6 +15354,7 @@ class UpiAccountPayload extends $pb.GeneratedMessage {
   void clearVirtualPaymentAddress() => $_clearField(1);
 }
 
+/// @nodoc
 class PaytmAccountPayload extends $pb.GeneratedMessage {
   factory PaytmAccountPayload({
     $core.String? emailOrMobileNr,
@@ -15291,6 +15414,7 @@ class PaytmAccountPayload extends $pb.GeneratedMessage {
   void clearEmailOrMobileNr() => $_clearField(1);
 }
 
+/// @nodoc
 class PayByMailAccountPayload extends $pb.GeneratedMessage {
   factory PayByMailAccountPayload({
     $core.String? postalAddress,
@@ -15375,6 +15499,7 @@ class PayByMailAccountPayload extends $pb.GeneratedMessage {
   void clearExtraInfo() => $_clearField(3);
 }
 
+/// @nodoc
 class CashAtAtmAccountPayload extends $pb.GeneratedMessage {
   factory CashAtAtmAccountPayload({
     $core.String? extraInfo,
@@ -15435,6 +15560,7 @@ class CashAtAtmAccountPayload extends $pb.GeneratedMessage {
   void clearExtraInfo() => $_clearField(1);
 }
 
+/// @nodoc
 class PromptPayAccountPayload extends $pb.GeneratedMessage {
   factory PromptPayAccountPayload({
     $core.String? promptPayId,
@@ -15495,6 +15621,7 @@ class PromptPayAccountPayload extends $pb.GeneratedMessage {
   void clearPromptPayId() => $_clearField(1);
 }
 
+/// @nodoc
 class AdvancedCashAccountPayload extends $pb.GeneratedMessage {
   factory AdvancedCashAccountPayload({
     $core.String? accountNr,
@@ -15558,6 +15685,7 @@ class AdvancedCashAccountPayload extends $pb.GeneratedMessage {
   void clearAccountNr() => $_clearField(1);
 }
 
+/// @nodoc
 class TransferwiseAccountPayload extends $pb.GeneratedMessage {
   factory TransferwiseAccountPayload({
     $core.String? email,
@@ -15633,6 +15761,7 @@ class TransferwiseAccountPayload extends $pb.GeneratedMessage {
   void clearHolderName() => $_clearField(2);
 }
 
+/// @nodoc
 class TransferwiseUsdAccountPayload extends $pb.GeneratedMessage {
   factory TransferwiseUsdAccountPayload({
     $core.String? email,
@@ -15721,6 +15850,7 @@ class TransferwiseUsdAccountPayload extends $pb.GeneratedMessage {
   void clearHolderAddress() => $_clearField(3);
 }
 
+/// @nodoc
 class PayseraAccountPayload extends $pb.GeneratedMessage {
   factory PayseraAccountPayload({
     $core.String? email,
@@ -15781,6 +15911,7 @@ class PayseraAccountPayload extends $pb.GeneratedMessage {
   void clearEmail() => $_clearField(1);
 }
 
+/// @nodoc
 class PaxumAccountPayload extends $pb.GeneratedMessage {
   factory PaxumAccountPayload({
     $core.String? email,
@@ -15840,6 +15971,7 @@ class PaxumAccountPayload extends $pb.GeneratedMessage {
   void clearEmail() => $_clearField(1);
 }
 
+/// @nodoc
 class CapitualAccountPayload extends $pb.GeneratedMessage {
   factory CapitualAccountPayload({
     $core.String? accountNr,
@@ -15900,6 +16032,7 @@ class CapitualAccountPayload extends $pb.GeneratedMessage {
   void clearAccountNr() => $_clearField(1);
 }
 
+/// @nodoc
 class CelPayAccountPayload extends $pb.GeneratedMessage {
   factory CelPayAccountPayload({
     $core.String? email,
@@ -15959,6 +16092,7 @@ class CelPayAccountPayload extends $pb.GeneratedMessage {
   void clearEmail() => $_clearField(1);
 }
 
+/// @nodoc
 class NequiAccountPayload extends $pb.GeneratedMessage {
   factory NequiAccountPayload({
     $core.String? mobileNr,
@@ -16018,6 +16152,7 @@ class NequiAccountPayload extends $pb.GeneratedMessage {
   void clearMobileNr() => $_clearField(1);
 }
 
+/// @nodoc
 class BizumAccountPayload extends $pb.GeneratedMessage {
   factory BizumAccountPayload({
     $core.String? mobileNr,
@@ -16077,6 +16212,7 @@ class BizumAccountPayload extends $pb.GeneratedMessage {
   void clearMobileNr() => $_clearField(1);
 }
 
+/// @nodoc
 class PixAccountPayload extends $pb.GeneratedMessage {
   factory PixAccountPayload({
     $core.String? pixKey,
@@ -16147,6 +16283,7 @@ class PixAccountPayload extends $pb.GeneratedMessage {
   void clearHolderName() => $_clearField(2);
 }
 
+/// @nodoc
 class MoneseAccountPayload extends $pb.GeneratedMessage {
   factory MoneseAccountPayload({
     $core.String? mobileNr,
@@ -16218,6 +16355,7 @@ class MoneseAccountPayload extends $pb.GeneratedMessage {
   void clearHolderName() => $_clearField(2);
 }
 
+/// @nodoc
 class SatispayAccountPayload extends $pb.GeneratedMessage {
   factory SatispayAccountPayload({
     $core.String? mobileNr,
@@ -16290,6 +16428,7 @@ class SatispayAccountPayload extends $pb.GeneratedMessage {
   void clearHolderName() => $_clearField(2);
 }
 
+/// @nodoc
 class MpesaAccountPayload extends $pb.GeneratedMessage {
   factory MpesaAccountPayload({
     $core.String? holderName,
@@ -16361,6 +16500,7 @@ class MpesaAccountPayload extends $pb.GeneratedMessage {
   void clearMobileNr() => $_clearField(2);
 }
 
+/// @nodoc
 class MercadoPagoAccountPayload extends $pb.GeneratedMessage {
   factory MercadoPagoAccountPayload({
     $core.String? holderName,
@@ -16435,6 +16575,7 @@ class MercadoPagoAccountPayload extends $pb.GeneratedMessage {
   void clearEmailOrMobileNr() => $_clearField(2);
 }
 
+/// @nodoc
 class GcashAccountPayload extends $pb.GeneratedMessage {
   factory GcashAccountPayload({
     $core.String? holderName,
@@ -16506,6 +16647,7 @@ class GcashAccountPayload extends $pb.GeneratedMessage {
   void clearMobileNr() => $_clearField(2);
 }
 
+/// @nodoc
 class MomoAccountPayload extends $pb.GeneratedMessage {
   factory MomoAccountPayload({
     $core.String? holderName,
@@ -16576,6 +16718,7 @@ class MomoAccountPayload extends $pb.GeneratedMessage {
   void clearMobileNr() => $_clearField(2);
 }
 
+/// @nodoc
 class SpeiAccountPayload extends $pb.GeneratedMessage {
   factory SpeiAccountPayload({
     $core.String? holderName,
@@ -16646,6 +16789,7 @@ class SpeiAccountPayload extends $pb.GeneratedMessage {
   void clearClabe() => $_clearField(2);
 }
 
+/// @nodoc
 class StrikeAccountPayload extends $pb.GeneratedMessage {
   factory StrikeAccountPayload({
     $core.String? holderName,
@@ -16705,6 +16849,7 @@ class StrikeAccountPayload extends $pb.GeneratedMessage {
   void clearHolderName() => $_clearField(1);
 }
 
+/// @nodoc
 class TikkieAccountPayload extends $pb.GeneratedMessage {
   factory TikkieAccountPayload({
     $core.String? iban,
@@ -16764,6 +16909,7 @@ class TikkieAccountPayload extends $pb.GeneratedMessage {
   void clearIban() => $_clearField(1);
 }
 
+/// @nodoc
 class VerseAccountPayload extends $pb.GeneratedMessage {
   factory VerseAccountPayload({
     $core.String? holderName,
@@ -16823,6 +16969,7 @@ class VerseAccountPayload extends $pb.GeneratedMessage {
   void clearHolderName() => $_clearField(1);
 }
 
+/// @nodoc
 class SwiftAccountPayload extends $pb.GeneratedMessage {
   factory SwiftAccountPayload({
     $core.String? beneficiaryName,
@@ -17069,6 +17216,7 @@ class SwiftAccountPayload extends $pb.GeneratedMessage {
   void clearIntermediaryAddress() => $_clearField(16);
 }
 
+/// @nodoc
 class PaysafeAccountPayload extends $pb.GeneratedMessage {
   factory PaysafeAccountPayload({
     $core.String? email,
@@ -17129,6 +17277,7 @@ class PaysafeAccountPayload extends $pb.GeneratedMessage {
   void clearEmail() => $_clearField(1);
 }
 
+/// @nodoc
 class BlikAccountPayload extends $pb.GeneratedMessage {
   factory BlikAccountPayload({
     $core.String? extraInfo,
@@ -17187,6 +17336,7 @@ class BlikAccountPayload extends $pb.GeneratedMessage {
   void clearExtraInfo() => $_clearField(1);
 }
 
+/// @nodoc
 class VippsMobilePayAccountPayload extends $pb.GeneratedMessage {
   factory VippsMobilePayAccountPayload({
     $core.String? mobileNr,
@@ -17263,6 +17413,7 @@ class VippsMobilePayAccountPayload extends $pb.GeneratedMessage {
   void clearHolderName() => $_clearField(2);
 }
 
+/// @nodoc
 class TwintAccountPayload extends $pb.GeneratedMessage {
   factory TwintAccountPayload({
     $core.String? mobileNr,
@@ -17334,6 +17485,7 @@ class TwintAccountPayload extends $pb.GeneratedMessage {
   void clearHolderName() => $_clearField(2);
 }
 
+/// @nodoc
 class NipAccountPayload extends $pb.GeneratedMessage {
   factory NipAccountPayload({
     $core.String? holderName,
@@ -17416,6 +17568,7 @@ class NipAccountPayload extends $pb.GeneratedMessage {
   void clearBankName() => $_clearField(3);
 }
 
+/// @nodoc
 class PagoMovilAccountPayload extends $pb.GeneratedMessage {
   factory PagoMovilAccountPayload({
     $core.String? holderName,
@@ -17512,6 +17665,7 @@ class PagoMovilAccountPayload extends $pb.GeneratedMessage {
   void clearBankName() => $_clearField(4);
 }
 
+/// @nodoc
 class QrisAccountPayload extends $pb.GeneratedMessage {
   factory QrisAccountPayload({
     $core.String? holderName,
@@ -17594,6 +17748,7 @@ class QrisAccountPayload extends $pb.GeneratedMessage {
   void clearBankName() => $_clearField(3);
 }
 
+/// @nodoc
 class PaparaAccountPayload extends $pb.GeneratedMessage {
   factory PaparaAccountPayload({
     $core.String? holderName,
@@ -17677,6 +17832,7 @@ class PaparaAccountPayload extends $pb.GeneratedMessage {
   void clearBankName() => $_clearField(3);
 }
 
+/// @nodoc
 class RaastAccountPayload extends $pb.GeneratedMessage {
   factory RaastAccountPayload({
     $core.String? holderName,
@@ -17760,6 +17916,7 @@ class RaastAccountPayload extends $pb.GeneratedMessage {
   void clearBankName() => $_clearField(3);
 }
 
+/// @nodoc
 class PayNowAccountPayload extends $pb.GeneratedMessage {
   factory PayNowAccountPayload({
     $core.String? holderName,
@@ -17843,6 +18000,7 @@ class PayNowAccountPayload extends $pb.GeneratedMessage {
   void clearBankName() => $_clearField(3);
 }
 
+/// @nodoc
 class WeroAccountPayload extends $pb.GeneratedMessage {
   factory WeroAccountPayload({
     $core.String? mobileNr,
@@ -17913,6 +18071,7 @@ class WeroAccountPayload extends $pb.GeneratedMessage {
   void clearHolderName() => $_clearField(2);
 }
 
+/// @nodoc
 class FpsAccountPayload extends $pb.GeneratedMessage {
   factory FpsAccountPayload({
     $core.String? holderName,
@@ -17995,6 +18154,7 @@ class FpsAccountPayload extends $pb.GeneratedMessage {
   void clearBankName() => $_clearField(3);
 }
 
+/// @nodoc
 class DuitNowAccountPayload extends $pb.GeneratedMessage {
   factory DuitNowAccountPayload({
     $core.String? holderName,
@@ -18079,6 +18239,7 @@ class DuitNowAccountPayload extends $pb.GeneratedMessage {
   void clearBankName() => $_clearField(3);
 }
 
+/// @nodoc
 class MbWayAccountPayload extends $pb.GeneratedMessage {
   factory MbWayAccountPayload({
     $core.String? mobileNr,
@@ -18150,6 +18311,7 @@ class MbWayAccountPayload extends $pb.GeneratedMessage {
   void clearHolderName() => $_clearField(2);
 }
 
+/// @nodoc
 class PayPayAccountPayload extends $pb.GeneratedMessage {
   factory PayPayAccountPayload({
     $core.String? holderName,
@@ -18221,6 +18383,7 @@ class PayPayAccountPayload extends $pb.GeneratedMessage {
   void clearAccountNr() => $_clearField(2);
 }
 
+/// @nodoc
 class SbpAccountPayload extends $pb.GeneratedMessage {
   factory SbpAccountPayload({
     $core.String? holderName,
@@ -18291,6 +18454,7 @@ class SbpAccountPayload extends $pb.GeneratedMessage {
   void clearMobileNr() => $_clearField(2);
 }
 
+/// @nodoc
 class MirAccountPayload extends $pb.GeneratedMessage {
   factory MirAccountPayload({
     $core.String? holderName,
@@ -18361,6 +18525,7 @@ class MirAccountPayload extends $pb.GeneratedMessage {
   void clearAccountNr() => $_clearField(2);
 }
 
+/// @nodoc
 class YooMoneyAccountPayload extends $pb.GeneratedMessage {
   factory YooMoneyAccountPayload({
     $core.String? holderName,
@@ -18433,6 +18598,7 @@ class YooMoneyAccountPayload extends $pb.GeneratedMessage {
   void clearAccountNr() => $_clearField(2);
 }
 
+/// @nodoc
 class UkraineCardAccountPayload extends $pb.GeneratedMessage {
   factory UkraineCardAccountPayload({
     $core.String? holderName,
@@ -18507,6 +18673,7 @@ class UkraineCardAccountPayload extends $pb.GeneratedMessage {
   void clearAccountNr() => $_clearField(2);
 }
 
+/// @nodoc
 class KaspiAccountPayload extends $pb.GeneratedMessage {
   factory KaspiAccountPayload({
     $core.String? holderName,
@@ -18578,6 +18745,7 @@ class KaspiAccountPayload extends $pb.GeneratedMessage {
   void clearAccountNr() => $_clearField(2);
 }
 
+/// @nodoc
 enum PersistableEnvelope_Message {
   sequenceNumberMap,
   peerList,
@@ -18602,6 +18770,7 @@ enum PersistableEnvelope_Message {
   notSet
 }
 
+/// @nodoc
 class PersistableEnvelope extends $pb.GeneratedMessage {
   factory PersistableEnvelope({
     SequenceNumberMap? sequenceNumberMap,
@@ -19039,6 +19208,7 @@ class PersistableEnvelope extends $pb.GeneratedMessage {
   EncryptedConnectionList ensureEncryptedConnectionList() => $_ensure(19);
 }
 
+/// @nodoc
 class SequenceNumberMap extends $pb.GeneratedMessage {
   factory SequenceNumberMap({
     $core.Iterable<SequenceNumberEntry>? sequenceNumberEntries,
@@ -19094,6 +19264,7 @@ class SequenceNumberMap extends $pb.GeneratedMessage {
   $pb.PbList<SequenceNumberEntry> get sequenceNumberEntries => $_getList(0);
 }
 
+/// @nodoc
 class SequenceNumberEntry extends $pb.GeneratedMessage {
   factory SequenceNumberEntry({
     ByteArray? bytes,
@@ -19171,6 +19342,7 @@ class SequenceNumberEntry extends $pb.GeneratedMessage {
   MapValue ensureMapValue() => $_ensure(1);
 }
 
+/// @nodoc
 class ByteArray extends $pb.GeneratedMessage {
   factory ByteArray({
     $core.List<$core.int>? bytes,
@@ -19228,6 +19400,7 @@ class ByteArray extends $pb.GeneratedMessage {
   void clearBytes() => $_clearField(1);
 }
 
+/// @nodoc
 class MapValue extends $pb.GeneratedMessage {
   factory MapValue({
     $core.int? sequenceNr,
@@ -19297,6 +19470,7 @@ class MapValue extends $pb.GeneratedMessage {
 }
 
 /// We use a list not a hash map to save disc space. The hash can be calculated from the payload anyway
+/// @nodoc
 class AccountAgeWitnessStore extends $pb.GeneratedMessage {
   factory AccountAgeWitnessStore({
     $core.Iterable<AccountAgeWitness>? items,
@@ -19352,6 +19526,7 @@ class AccountAgeWitnessStore extends $pb.GeneratedMessage {
   $pb.PbList<AccountAgeWitness> get items => $_getList(0);
 }
 
+/// @nodoc
 class SignedWitnessStore extends $pb.GeneratedMessage {
   factory SignedWitnessStore({
     $core.Iterable<SignedWitness>? items,
@@ -19405,6 +19580,7 @@ class SignedWitnessStore extends $pb.GeneratedMessage {
   $pb.PbList<SignedWitness> get items => $_getList(0);
 }
 
+/// @nodoc
 class TradeStatistics3Store extends $pb.GeneratedMessage {
   factory TradeStatistics3Store({
     $core.Iterable<TradeStatistics3>? items,
@@ -19460,6 +19636,7 @@ class TradeStatistics3Store extends $pb.GeneratedMessage {
   $pb.PbList<TradeStatistics3> get items => $_getList(0);
 }
 
+/// @nodoc
 class PeerList extends $pb.GeneratedMessage {
   factory PeerList({
     $core.Iterable<Peer>? peer,
@@ -19511,6 +19688,7 @@ class PeerList extends $pb.GeneratedMessage {
   $pb.PbList<Peer> get peer => $_getList(0);
 }
 
+/// @nodoc
 class AddressEntryList extends $pb.GeneratedMessage {
   factory AddressEntryList({
     $core.Iterable<AddressEntry>? addressEntry,
@@ -19564,6 +19742,7 @@ class AddressEntryList extends $pb.GeneratedMessage {
   $pb.PbList<AddressEntry> get addressEntry => $_getList(0);
 }
 
+/// @nodoc
 class AddressEntry extends $pb.GeneratedMessage {
   factory AddressEntry({
     $core.String? offerId,
@@ -19686,6 +19865,7 @@ class AddressEntry extends $pb.GeneratedMessage {
   void clearSegwit() => $_clearField(12);
 }
 
+/// @nodoc
 class XmrAddressEntryList extends $pb.GeneratedMessage {
   factory XmrAddressEntryList({
     $core.Iterable<XmrAddressEntry>? xmrAddressEntry,
@@ -19740,6 +19920,7 @@ class XmrAddressEntryList extends $pb.GeneratedMessage {
   $pb.PbList<XmrAddressEntry> get xmrAddressEntry => $_getList(0);
 }
 
+/// @nodoc
 class XmrAddressEntry extends $pb.GeneratedMessage {
   factory XmrAddressEntry({
     $core.int? subaddressIndex,
@@ -19848,6 +20029,7 @@ class XmrAddressEntry extends $pb.GeneratedMessage {
   void clearCoinLockedInMultiSig() => $_clearField(11);
 }
 
+/// @nodoc
 class NavigationPath extends $pb.GeneratedMessage {
   factory NavigationPath({
     $core.Iterable<$core.String>? path,
@@ -19900,6 +20082,7 @@ class NavigationPath extends $pb.GeneratedMessage {
   $pb.PbList<$core.String> get path => $_getList(0);
 }
 
+/// @nodoc
 class PaymentAccountList extends $pb.GeneratedMessage {
   factory PaymentAccountList({
     $core.Iterable<PaymentAccount>? paymentAccount,
@@ -19953,6 +20136,7 @@ class PaymentAccountList extends $pb.GeneratedMessage {
   $pb.PbList<PaymentAccount> get paymentAccount => $_getList(0);
 }
 
+/// @nodoc
 class TradableList extends $pb.GeneratedMessage {
   factory TradableList({
     $core.Iterable<Tradable>? tradable,
@@ -20006,11 +20190,13 @@ class TradableList extends $pb.GeneratedMessage {
   $pb.PbList<Tradable> get tradable => $_getList(0);
 }
 
+/// @nodoc
 enum TradableLogEntry_Entry { upsert, deleteId, deleteKey, notSet }
 
 /// A single entry in the append-only ClosedTrades log. An "upsert" adds or replaces the tradable
-/// with the matching trade uid or offer id. A "delete_key" removes "trade:<uid>" or "offer:<id>";
+/// with the matching trade uid or offer id. A "delete_key" removes "trade:&lt;uid&gt;" or "offer:&lt;id&gt;";
 /// legacy "delete_id" entries remove all tradables with that offer id.
+/// @nodoc
 class TradableLogEntry extends $pb.GeneratedMessage {
   factory TradableLogEntry({
     Tradable? upsert,
@@ -20127,6 +20313,7 @@ class TradableLogEntry extends $pb.GeneratedMessage {
   void clearDeleteKey() => $_clearField(4);
 }
 
+/// @nodoc
 class Offer extends $pb.GeneratedMessage {
   factory Offer({
     OfferPayload? offerPayload,
@@ -20186,6 +20373,7 @@ class Offer extends $pb.GeneratedMessage {
   OfferPayload ensureOfferPayload() => $_ensure(0);
 }
 
+/// @nodoc
 class SignedOfferList extends $pb.GeneratedMessage {
   factory SignedOfferList({
     $core.Iterable<SignedOffer>? signedOffer,
@@ -20239,6 +20427,7 @@ class SignedOfferList extends $pb.GeneratedMessage {
   $pb.PbList<SignedOffer> get signedOffer => $_getList(0);
 }
 
+/// @nodoc
 class SignedOffer extends $pb.GeneratedMessage {
   factory SignedOffer({
     $fixnum.Int64? timeStamp,
@@ -20408,6 +20597,7 @@ class SignedOffer extends $pb.GeneratedMessage {
   void clearArbitratorSignature() => $_clearField(10);
 }
 
+/// @nodoc
 class OpenOffer extends $pb.GeneratedMessage {
   factory OpenOffer({
     Offer? offer,
@@ -20621,6 +20811,7 @@ class OpenOffer extends $pb.GeneratedMessage {
   void clearGroupId() => $_clearField(14);
 }
 
+/// @nodoc
 enum Tradable_Message {
   openOffer,
   signedOffer,
@@ -20632,6 +20823,7 @@ enum Tradable_Message {
   notSet
 }
 
+/// @nodoc
 class Tradable extends $pb.GeneratedMessage {
   factory Tradable({
     OpenOffer? openOffer,
@@ -20811,6 +21003,7 @@ class Tradable extends $pb.GeneratedMessage {
   ArbitratorTrade ensureArbitratorTrade() => $_ensure(6);
 }
 
+/// @nodoc
 class Trade extends $pb.GeneratedMessage {
   factory Trade({
     Offer? offer,
@@ -21318,6 +21511,7 @@ class Trade extends $pb.GeneratedMessage {
   void clearTakerSignAgeVerified() => $_clearField(36);
 }
 
+/// @nodoc
 class BuyerAsMakerTrade extends $pb.GeneratedMessage {
   factory BuyerAsMakerTrade({
     Trade? trade,
@@ -21379,6 +21573,7 @@ class BuyerAsMakerTrade extends $pb.GeneratedMessage {
   Trade ensureTrade() => $_ensure(0);
 }
 
+/// @nodoc
 class BuyerAsTakerTrade extends $pb.GeneratedMessage {
   factory BuyerAsTakerTrade({
     Trade? trade,
@@ -21440,6 +21635,7 @@ class BuyerAsTakerTrade extends $pb.GeneratedMessage {
   Trade ensureTrade() => $_ensure(0);
 }
 
+/// @nodoc
 class SellerAsMakerTrade extends $pb.GeneratedMessage {
   factory SellerAsMakerTrade({
     Trade? trade,
@@ -21501,6 +21697,7 @@ class SellerAsMakerTrade extends $pb.GeneratedMessage {
   Trade ensureTrade() => $_ensure(0);
 }
 
+/// @nodoc
 class SellerAsTakerTrade extends $pb.GeneratedMessage {
   factory SellerAsTakerTrade({
     Trade? trade,
@@ -21562,6 +21759,7 @@ class SellerAsTakerTrade extends $pb.GeneratedMessage {
   Trade ensureTrade() => $_ensure(0);
 }
 
+/// @nodoc
 class ArbitratorTrade extends $pb.GeneratedMessage {
   factory ArbitratorTrade({
     Trade? trade,
@@ -21623,6 +21821,7 @@ class ArbitratorTrade extends $pb.GeneratedMessage {
   Trade ensureTrade() => $_ensure(0);
 }
 
+/// @nodoc
 class ProcessModel extends $pb.GeneratedMessage {
   factory ProcessModel({
     $core.String? offerId,
@@ -21990,6 +22189,7 @@ class ProcessModel extends $pb.GeneratedMessage {
   $pb.PbList<$core.String> get processedCancelMessageUids => $_getList(22);
 }
 
+/// @nodoc
 class TradePeer extends $pb.GeneratedMessage {
   factory TradePeer({
     NodeAddress? nodeAddress,
@@ -22657,6 +22857,7 @@ class TradePeer extends $pb.GeneratedMessage {
   CancelTradeMessage ensureCancelTradeMessage() => $_ensure(45);
 }
 
+/// @nodoc
 class EncryptedConnection extends $pb.GeneratedMessage {
   factory EncryptedConnection({
     $core.String? url,
@@ -22766,6 +22967,7 @@ class EncryptedConnection extends $pb.GeneratedMessage {
   void clearPriority() => $_clearField(5);
 }
 
+/// @nodoc
 class EncryptedConnectionList extends $pb.GeneratedMessage {
   factory EncryptedConnectionList({
     $core.List<$core.int>? salt,
@@ -22871,6 +23073,7 @@ class EncryptedConnectionList extends $pb.GeneratedMessage {
   void clearAutoSwitch() => $_clearField(5);
 }
 
+/// @nodoc
 class ArbitrationDisputeList extends $pb.GeneratedMessage {
   factory ArbitrationDisputeList({
     $core.Iterable<Dispute>? dispute,
@@ -22926,6 +23129,7 @@ class ArbitrationDisputeList extends $pb.GeneratedMessage {
   $pb.PbList<Dispute> get dispute => $_getList(0);
 }
 
+/// @nodoc
 class MediationDisputeList extends $pb.GeneratedMessage {
   factory MediationDisputeList({
     $core.Iterable<Dispute>? dispute,
@@ -22980,6 +23184,7 @@ class MediationDisputeList extends $pb.GeneratedMessage {
   $pb.PbList<Dispute> get dispute => $_getList(0);
 }
 
+/// @nodoc
 class RefundDisputeList extends $pb.GeneratedMessage {
   factory RefundDisputeList({
     $core.Iterable<Dispute>? dispute,
@@ -23033,6 +23238,7 @@ class RefundDisputeList extends $pb.GeneratedMessage {
   $pb.PbList<Dispute> get dispute => $_getList(0);
 }
 
+/// @nodoc
 class PreferencesPayload extends $pb.GeneratedMessage {
   factory PreferencesPayload({
     $core.String? userLanguage,
@@ -24139,6 +24345,7 @@ class PreferencesPayload extends $pb.GeneratedMessage {
   void clearAutoCompleteTrades() => $_clearField(82);
 }
 
+/// @nodoc
 class AutoConfirmSettings extends $pb.GeneratedMessage {
   factory AutoConfirmSettings({
     $core.bool? enabled,
@@ -24242,6 +24449,7 @@ class AutoConfirmSettings extends $pb.GeneratedMessage {
   void clearCurrencyCode() => $_clearField(5);
 }
 
+/// @nodoc
 class XmrNodeSettings extends $pb.GeneratedMessage {
   factory XmrNodeSettings({
     $core.String? blockchainPath,
@@ -24330,6 +24538,7 @@ class XmrNodeSettings extends $pb.GeneratedMessage {
   void clearSyncBlockchain() => $_clearField(4);
 }
 
+/// @nodoc
 class UserPayload extends $pb.GeneratedMessage {
   factory UserPayload({
     $core.String? accountId,
@@ -24581,6 +24790,7 @@ class UserPayload extends $pb.GeneratedMessage {
   void clearWalletCreationDate() => $_clearField(17);
 }
 
+/// @nodoc
 class BlockChainExplorer extends $pb.GeneratedMessage {
   factory BlockChainExplorer({
     $core.String? name,
@@ -24651,6 +24861,7 @@ class BlockChainExplorer extends $pb.GeneratedMessage {
   void clearTxUrl() => $_clearField(2);
 }
 
+/// @nodoc
 class PaymentAccount extends $pb.GeneratedMessage {
   factory PaymentAccount({
     $core.String? id,
@@ -24789,6 +25000,7 @@ class PaymentAccount extends $pb.GeneratedMessage {
   PaymentAccountPayload ensurePaymentAccountPayload() => $_ensure(6);
 }
 
+/// @nodoc
 class PaymentMethod extends $pb.GeneratedMessage {
   factory PaymentMethod({
     $core.String? id,
@@ -24878,6 +25090,7 @@ class PaymentMethod extends $pb.GeneratedMessage {
   $pb.PbList<$core.String> get supportedAssetCodes => $_getList(3);
 }
 
+/// @nodoc
 class Currency extends $pb.GeneratedMessage {
   factory Currency({
     $core.String? currencyCode,
@@ -24934,8 +25147,10 @@ class Currency extends $pb.GeneratedMessage {
   void clearCurrencyCode() => $_clearField(1);
 }
 
+/// @nodoc
 enum TradeCurrency_Message { cryptoCurrency, traditionalCurrency, notSet }
 
+/// @nodoc
 class TradeCurrency extends $pb.GeneratedMessage {
   factory TradeCurrency({
     $core.String? code,
@@ -25052,6 +25267,7 @@ class TradeCurrency extends $pb.GeneratedMessage {
   TraditionalCurrency ensureTraditionalCurrency() => $_ensure(3);
 }
 
+/// @nodoc
 class CryptoCurrency extends $pb.GeneratedMessage {
   factory CryptoCurrency({
     $core.bool? isAsset,
@@ -25110,6 +25326,7 @@ class CryptoCurrency extends $pb.GeneratedMessage {
   void clearIsAsset() => $_clearField(1);
 }
 
+/// @nodoc
 class TraditionalCurrency extends $pb.GeneratedMessage {
   factory TraditionalCurrency() => TraditionalCurrency._();
 
@@ -25153,6 +25370,7 @@ class TraditionalCurrency extends $pb.GeneratedMessage {
   static TraditionalCurrency? _defaultInstance;
 }
 
+/// @nodoc
 class Country extends $pb.GeneratedMessage {
   factory Country({
     $core.String? code,
@@ -25236,6 +25454,7 @@ class Country extends $pb.GeneratedMessage {
   Region ensureRegion() => $_ensure(2);
 }
 
+/// @nodoc
 class Region extends $pb.GeneratedMessage {
   factory Region({
     $core.String? code,
@@ -25304,6 +25523,7 @@ class Region extends $pb.GeneratedMessage {
   void clearName() => $_clearField(2);
 }
 
+/// @nodoc
 class PriceAlertFilter extends $pb.GeneratedMessage {
   factory PriceAlertFilter({
     $core.String? currencyCode,
@@ -25386,6 +25606,7 @@ class PriceAlertFilter extends $pb.GeneratedMessage {
   void clearLow() => $_clearField(3);
 }
 
+/// @nodoc
 class MarketAlertFilter extends $pb.GeneratedMessage {
   factory MarketAlertFilter({
     PaymentAccount? paymentAccount,
@@ -25477,6 +25698,7 @@ class MarketAlertFilter extends $pb.GeneratedMessage {
   $pb.PbList<$core.String> get alertIds => $_getList(3);
 }
 
+/// @nodoc
 class MockMailboxPayload extends $pb.GeneratedMessage {
   factory MockMailboxPayload({
     $core.String? message,
@@ -25562,6 +25784,7 @@ class MockMailboxPayload extends $pb.GeneratedMessage {
   void clearUid() => $_clearField(3);
 }
 
+/// @nodoc
 class MockPayload extends $pb.GeneratedMessage {
   factory MockPayload({
     $core.String? messageVersion,
@@ -25632,6 +25855,7 @@ class MockPayload extends $pb.GeneratedMessage {
   void clearMessage() => $_clearField(2);
 }
 
+/// @nodoc
 class PaymentAccountForm extends $pb.GeneratedMessage {
   factory PaymentAccountForm({
     PaymentAccountForm_FormId? id,
@@ -25698,6 +25922,7 @@ class PaymentAccountForm extends $pb.GeneratedMessage {
   $pb.PbList<PaymentAccountFormField> get fields => $_getList(1);
 }
 
+/// @nodoc
 class PaymentAccountFormField extends $pb.GeneratedMessage {
   factory PaymentAccountFormField({
     PaymentAccountFormField_FieldId? id,

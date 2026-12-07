@@ -1,6 +1,6 @@
 name: haveno_dart_rpc
 description: Dart client library for Haveno, the decentralized Monero exchange.
-version: 0.2.0
+version: 0.2.1
 repository: https://github.com/mycomputercrashsalot/haveno-dart
 topics:
   - haveno

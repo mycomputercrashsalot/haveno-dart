@@ -14,6 +14,7 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
+/// @nodoc
 class NotificationMessage_NotificationType extends $pb.ProtobufEnum {
   static const NotificationMessage_NotificationType ERROR =
       NotificationMessage_NotificationType._(0, _omitEnumNames ? '' : 'ERROR');
@@ -50,6 +51,7 @@ class NotificationMessage_NotificationType extends $pb.ProtobufEnum {
   const NotificationMessage_NotificationType._(super.value, super.name);
 }
 
+/// @nodoc
 class UrlConnection_OnlineStatus extends $pb.ProtobufEnum {
   static const UrlConnection_OnlineStatus UNKNOWN =
       UrlConnection_OnlineStatus._(0, _omitEnumNames ? '' : 'UNKNOWN');
@@ -73,6 +75,7 @@ class UrlConnection_OnlineStatus extends $pb.ProtobufEnum {
   const UrlConnection_OnlineStatus._(super.value, super.name);
 }
 
+/// @nodoc
 class UrlConnection_AuthenticationStatus extends $pb.ProtobufEnum {
   static const UrlConnection_AuthenticationStatus NO_AUTHENTICATION =
       UrlConnection_AuthenticationStatus._(
@@ -99,6 +102,7 @@ class UrlConnection_AuthenticationStatus extends $pb.ProtobufEnum {
   const UrlConnection_AuthenticationStatus._(super.value, super.name);
 }
 
+/// @nodoc
 class GetTradesRequest_Category extends $pb.ProtobufEnum {
   static const GetTradesRequest_Category OPEN =
       GetTradesRequest_Category._(0, _omitEnumNames ? '' : 'OPEN');

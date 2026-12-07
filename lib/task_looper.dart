@@ -7,6 +7,7 @@ class TaskLooper {
   Timer? _timer;
   bool _isStarted = false;
 
+  /// Creates a looper that runs [task] on every [interval] tick.
   TaskLooper(this._task, {Duration interval = const Duration(seconds: 10)})
     : _interval = interval;
 

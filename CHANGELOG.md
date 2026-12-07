@@ -1,3 +1,14 @@
+## 0.2.1
+
+- `startMoneroNode()` and `stopMoneroNode()` carry the haveno-ts names, with the
+  earlier `startXmrNode`/`stopXmrNode` as deprecated aliases.
+- `validateFormField()` completes the payment account form surface.
+- The pub.dev score closed to full marks on documentation and static analysis:
+  the generated protobuf surface is `@nodoc`'d, which leaves the hand-written
+  client as the documented api, and the generated doc comments escape their
+  angle brackets.
+- The dependency lockfile tracks the latest patch releases.
+
 ## 0.2.0
 
 - The API surface matches haveno-ts: the connection family carries the ts names

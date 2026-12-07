@@ -6,6 +6,7 @@ class HavenoError implements Exception {
   /// The message.
   final String message;
 
+  /// Creates an error with a message and an optional gRPC status code.
   HavenoError(this.message, [this.code]);
 
   @override

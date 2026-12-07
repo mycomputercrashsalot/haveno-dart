@@ -14,6 +14,7 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
+/// @nodoc
 class TradeProtocolVersion extends $pb.ProtobufEnum {
   static const TradeProtocolVersion MULTISIG_2_3 =
       TradeProtocolVersion._(0, _omitEnumNames ? '' : 'MULTISIG_2_3');
@@ -30,6 +31,7 @@ class TradeProtocolVersion extends $pb.ProtobufEnum {
   const TradeProtocolVersion._(super.value, super.name);
 }
 
+/// @nodoc
 class SupportType extends $pb.ProtobufEnum {
   static const SupportType ARBITRATION =
       SupportType._(0, _omitEnumNames ? '' : 'ARBITRATION');
@@ -55,6 +57,7 @@ class SupportType extends $pb.ProtobufEnum {
   const SupportType._(super.value, super.name);
 }
 
+/// @nodoc
 class OfferDirection extends $pb.ProtobufEnum {
   static const OfferDirection OFFER_DIRECTION_UNDEFINED =
       OfferDirection._(0, _omitEnumNames ? '' : 'OFFER_DIRECTION_UNDEFINED');
@@ -77,6 +80,7 @@ class OfferDirection extends $pb.ProtobufEnum {
   const OfferDirection._(super.value, super.name);
 }
 
+/// @nodoc
 class AvailabilityResult extends $pb.ProtobufEnum {
   static const AvailabilityResult PB_ERROR =
       AvailabilityResult._(0, _omitEnumNames ? '' : 'PB_ERROR');
@@ -140,6 +144,7 @@ class AvailabilityResult extends $pb.ProtobufEnum {
   const AvailabilityResult._(super.value, super.name);
 }
 
+/// @nodoc
 class MediationResultState extends $pb.ProtobufEnum {
   static const MediationResultState PB_ERROR_MEDIATION_RESULT =
       MediationResultState._(
@@ -212,6 +217,7 @@ class MediationResultState extends $pb.ProtobufEnum {
 }
 
 /// todo
+/// @nodoc
 class RefundResultState extends $pb.ProtobufEnum {
   static const RefundResultState PB_ERROR_REFUND_RESULT =
       RefundResultState._(0, _omitEnumNames ? '' : 'PB_ERROR_REFUND_RESULT');
@@ -231,6 +237,7 @@ class RefundResultState extends $pb.ProtobufEnum {
   const RefundResultState._(super.value, super.name);
 }
 
+/// @nodoc
 class SignedWitness_VerificationMethod extends $pb.ProtobufEnum {
   static const SignedWitness_VerificationMethod PB_ERROR =
       SignedWitness_VerificationMethod._(0, _omitEnumNames ? '' : 'PB_ERROR');
@@ -254,6 +261,7 @@ class SignedWitness_VerificationMethod extends $pb.ProtobufEnum {
   const SignedWitness_VerificationMethod._(super.value, super.name);
 }
 
+/// @nodoc
 class Dispute_State extends $pb.ProtobufEnum {
   static const Dispute_State NEEDS_UPGRADE =
       Dispute_State._(0, _omitEnumNames ? '' : 'NEEDS_UPGRADE');
@@ -282,6 +290,7 @@ class Dispute_State extends $pb.ProtobufEnum {
   const Dispute_State._(super.value, super.name);
 }
 
+/// @nodoc
 class DisputeResult_Winner extends $pb.ProtobufEnum {
   static const DisputeResult_Winner PB_ERROR_WINNER =
       DisputeResult_Winner._(0, _omitEnumNames ? '' : 'PB_ERROR_WINNER');
@@ -304,6 +313,7 @@ class DisputeResult_Winner extends $pb.ProtobufEnum {
   const DisputeResult_Winner._(super.value, super.name);
 }
 
+/// @nodoc
 class DisputeResult_Reason extends $pb.ProtobufEnum {
   static const DisputeResult_Reason PB_ERROR_REASON =
       DisputeResult_Reason._(0, _omitEnumNames ? '' : 'PB_ERROR_REASON');
@@ -356,6 +366,7 @@ class DisputeResult_Reason extends $pb.ProtobufEnum {
   const DisputeResult_Reason._(super.value, super.name);
 }
 
+/// @nodoc
 class DisputeResult_SubtractFeeFrom extends $pb.ProtobufEnum {
   static const DisputeResult_SubtractFeeFrom BUYER_ONLY =
       DisputeResult_SubtractFeeFrom._(0, _omitEnumNames ? '' : 'BUYER_ONLY');
@@ -380,6 +391,7 @@ class DisputeResult_SubtractFeeFrom extends $pb.ProtobufEnum {
   const DisputeResult_SubtractFeeFrom._(super.value, super.name);
 }
 
+/// @nodoc
 class AddressEntry_Context extends $pb.ProtobufEnum {
   static const AddressEntry_Context PB_ERROR =
       AddressEntry_Context._(0, _omitEnumNames ? '' : 'PB_ERROR');
@@ -414,6 +426,7 @@ class AddressEntry_Context extends $pb.ProtobufEnum {
   const AddressEntry_Context._(super.value, super.name);
 }
 
+/// @nodoc
 class XmrAddressEntry_Context extends $pb.ProtobufEnum {
   static const XmrAddressEntry_Context PB_ERROR =
       XmrAddressEntry_Context._(0, _omitEnumNames ? '' : 'PB_ERROR');
@@ -446,6 +459,7 @@ class XmrAddressEntry_Context extends $pb.ProtobufEnum {
   const XmrAddressEntry_Context._(super.value, super.name);
 }
 
+/// @nodoc
 class Offer_State extends $pb.ProtobufEnum {
   static const Offer_State PB_ERROR =
       Offer_State._(0, _omitEnumNames ? '' : 'PB_ERROR');
@@ -483,6 +497,7 @@ class Offer_State extends $pb.ProtobufEnum {
   const Offer_State._(super.value, super.name);
 }
 
+/// @nodoc
 class OpenOffer_State extends $pb.ProtobufEnum {
   static const OpenOffer_State PB_ERROR =
       OpenOffer_State._(0, _omitEnumNames ? '' : 'PB_ERROR');
@@ -517,6 +532,7 @@ class OpenOffer_State extends $pb.ProtobufEnum {
   const OpenOffer_State._(super.value, super.name);
 }
 
+/// @nodoc
 class Trade_State extends $pb.ProtobufEnum {
   static const Trade_State PB_ERROR_STATE =
       Trade_State._(0, _omitEnumNames ? '' : 'PB_ERROR_STATE');
@@ -626,6 +642,7 @@ class Trade_State extends $pb.ProtobufEnum {
   const Trade_State._(super.value, super.name);
 }
 
+/// @nodoc
 class Trade_Phase extends $pb.ProtobufEnum {
   static const Trade_Phase PB_ERROR_PHASE =
       Trade_Phase._(0, _omitEnumNames ? '' : 'PB_ERROR_PHASE');
@@ -666,6 +683,7 @@ class Trade_Phase extends $pb.ProtobufEnum {
   const Trade_Phase._(super.value, super.name);
 }
 
+/// @nodoc
 class Trade_PayoutState extends $pb.ProtobufEnum {
   static const Trade_PayoutState PAYOUT_UNPUBLISHED =
       Trade_PayoutState._(0, _omitEnumNames ? '' : 'PAYOUT_UNPUBLISHED');
@@ -694,6 +712,7 @@ class Trade_PayoutState extends $pb.ProtobufEnum {
   const Trade_PayoutState._(super.value, super.name);
 }
 
+/// @nodoc
 class Trade_DisputeState extends $pb.ProtobufEnum {
   static const Trade_DisputeState PB_ERROR_DISPUTE_STATE =
       Trade_DisputeState._(0, _omitEnumNames ? '' : 'PB_ERROR_DISPUTE_STATE');
@@ -764,6 +783,7 @@ class Trade_DisputeState extends $pb.ProtobufEnum {
   const Trade_DisputeState._(super.value, super.name);
 }
 
+/// @nodoc
 class Trade_TradePeriodState extends $pb.ProtobufEnum {
   static const Trade_TradePeriodState PB_ERROR_TRADE_PERIOD_STATE =
       Trade_TradePeriodState._(
@@ -791,6 +811,7 @@ class Trade_TradePeriodState extends $pb.ProtobufEnum {
   const Trade_TradePeriodState._(super.value, super.name);
 }
 
+/// @nodoc
 class TradePeer_CancelState extends $pb.ProtobufEnum {
   static const TradePeer_CancelState UNDEFINED =
       TradePeer_CancelState._(0, _omitEnumNames ? '' : 'UNDEFINED');
@@ -814,6 +835,7 @@ class TradePeer_CancelState extends $pb.ProtobufEnum {
   const TradePeer_CancelState._(super.value, super.name);
 }
 
+/// @nodoc
 class PaymentAccountForm_FormId extends $pb.ProtobufEnum {
   static const PaymentAccountForm_FormId BLOCK_CHAINS =
       PaymentAccountForm_FormId._(0, _omitEnumNames ? '' : 'BLOCK_CHAINS');
@@ -1068,6 +1090,7 @@ class PaymentAccountForm_FormId extends $pb.ProtobufEnum {
   const PaymentAccountForm_FormId._(super.value, super.name);
 }
 
+/// @nodoc
 class PaymentAccountFormField_FieldId extends $pb.ProtobufEnum {
   static const PaymentAccountFormField_FieldId ADDRESS =
       PaymentAccountFormField_FieldId._(0, _omitEnumNames ? '' : 'ADDRESS');
@@ -1309,6 +1332,7 @@ class PaymentAccountFormField_FieldId extends $pb.ProtobufEnum {
   const PaymentAccountFormField_FieldId._(super.value, super.name);
 }
 
+/// @nodoc
 class PaymentAccountFormField_Component extends $pb.ProtobufEnum {
   static const PaymentAccountFormField_Component TEXT =
       PaymentAccountFormField_Component._(0, _omitEnumNames ? '' : 'TEXT');

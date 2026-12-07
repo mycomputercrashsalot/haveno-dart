@@ -21,6 +21,8 @@ import 'grpc.pb.dart' as $0;
 export 'grpc.pb.dart';
 
 @$pb.GrpcServiceName('io.haveno.protobuffer.Help')
+
+/// @nodoc
 class HelpClient extends $grpc.Client {
   /// The hostname for this service.
   static const $core.String defaultHost = '';
@@ -75,6 +77,8 @@ abstract class HelpServiceBase extends $grpc.Service {
 }
 
 @$pb.GrpcServiceName('io.haveno.protobuffer.GetVersion')
+
+/// @nodoc
 class GetVersionClient extends $grpc.Client {
   /// The hostname for this service.
   static const $core.String defaultHost = '';
@@ -126,6 +130,8 @@ abstract class GetVersionServiceBase extends $grpc.Service {
 }
 
 @$pb.GrpcServiceName('io.haveno.protobuffer.Account')
+
+/// @nodoc
 class AccountClient extends $grpc.Client {
   /// The hostname for this service.
   static const $core.String defaultHost = '';
@@ -511,6 +517,8 @@ abstract class AccountServiceBase extends $grpc.Service {
 }
 
 @$pb.GrpcServiceName('io.haveno.protobuffer.Disputes')
+
+/// @nodoc
 class DisputesClient extends $grpc.Client {
   /// The hostname for this service.
   static const $core.String defaultHost = '';
@@ -679,6 +687,8 @@ abstract class DisputesServiceBase extends $grpc.Service {
 }
 
 @$pb.GrpcServiceName('io.haveno.protobuffer.DisputeAgents')
+
+/// @nodoc
 class DisputeAgentsClient extends $grpc.Client {
   /// The hostname for this service.
   static const $core.String defaultHost = '';
@@ -764,6 +774,8 @@ abstract class DisputeAgentsServiceBase extends $grpc.Service {
 }
 
 @$pb.GrpcServiceName('io.haveno.protobuffer.Notifications')
+
+/// @nodoc
 class NotificationsClient extends $grpc.Client {
   /// The hostname for this service.
   static const $core.String defaultHost = '';
@@ -877,6 +889,8 @@ abstract class NotificationsServiceBase extends $grpc.Service {
 }
 
 @$pb.GrpcServiceName('io.haveno.protobuffer.XmrConnections')
+
+/// @nodoc
 class XmrConnectionsClient extends $grpc.Client {
   /// The hostname for this service.
   static const $core.String defaultHost = '';
@@ -1171,6 +1185,8 @@ abstract class XmrConnectionsServiceBase extends $grpc.Service {
 }
 
 @$pb.GrpcServiceName('io.haveno.protobuffer.XmrNode')
+
+/// @nodoc
 class XmrNodeClient extends $grpc.Client {
   /// The hostname for this service.
   static const $core.String defaultHost = '';
@@ -1312,6 +1328,8 @@ abstract class XmrNodeServiceBase extends $grpc.Service {
 }
 
 @$pb.GrpcServiceName('io.haveno.protobuffer.Offers')
+
+/// @nodoc
 class OffersClient extends $grpc.Client {
   /// The hostname for this service.
   static const $core.String defaultHost = '';
@@ -1587,6 +1605,8 @@ abstract class OffersServiceBase extends $grpc.Service {
 }
 
 @$pb.GrpcServiceName('io.haveno.protobuffer.PaymentAccounts')
+
+/// @nodoc
 class PaymentAccountsClient extends $grpc.Client {
   /// The hostname for this service.
   static const $core.String defaultHost = '';
@@ -1901,6 +1921,8 @@ abstract class PaymentAccountsServiceBase extends $grpc.Service {
 }
 
 @$pb.GrpcServiceName('io.haveno.protobuffer.Price')
+
+/// @nodoc
 class PriceClient extends $grpc.Client {
   /// The hostname for this service.
   static const $core.String defaultHost = '';
@@ -2011,6 +2033,8 @@ abstract class PriceServiceBase extends $grpc.Service {
 }
 
 @$pb.GrpcServiceName('io.haveno.protobuffer.GetTradeStatistics')
+
+/// @nodoc
 class GetTradeStatisticsClient extends $grpc.Client {
   /// The hostname for this service.
   static const $core.String defaultHost = '';
@@ -2065,6 +2089,8 @@ abstract class GetTradeStatisticsServiceBase extends $grpc.Service {
 }
 
 @$pb.GrpcServiceName('io.haveno.protobuffer.ShutdownServer')
+
+/// @nodoc
 class ShutdownServerClient extends $grpc.Client {
   /// The hostname for this service.
   static const $core.String defaultHost = '';
@@ -2115,6 +2141,8 @@ abstract class ShutdownServerServiceBase extends $grpc.Service {
 }
 
 @$pb.GrpcServiceName('io.haveno.protobuffer.Trades')
+
+/// @nodoc
 class TradesClient extends $grpc.Client {
   /// The hostname for this service.
   static const $core.String defaultHost = '';
@@ -2491,6 +2519,8 @@ abstract class TradesServiceBase extends $grpc.Service {
 }
 
 @$pb.GrpcServiceName('io.haveno.protobuffer.Wallets')
+
+/// @nodoc
 class WalletsClient extends $grpc.Client {
   /// The hostname for this service.
   static const $core.String defaultHost = '';
